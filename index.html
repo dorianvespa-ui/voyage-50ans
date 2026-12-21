@@ -176,14 +176,14 @@ for(const d of D){d.p=d.b.map((x,i)=>i===1?x.map(v=>v*(d.hn||NIGHTS)/P.length):x
 const by=id=>D.find(d=>d.id===id), full=p=>p[1]+(p[2]?` (${p[2]})`:'');
 
 /* ---------- Stockage : seul bloc à remplacer pour mettre les votes en commun ---------- */
-const KEY='voyage50-v1', DB={url:'',key:''}; // vide : les votes restent sur l'appareil
-let mem={votes:{},round:1,opts:null},err='';
+const KEY='voyage50-v1', DB={url:'https://srbfrwoptmjlhrvbjvfc.supabase.co',key:'sb_publishable_BXVYVBObjQC_Td9mWeyfag_1saBaWrh'}; // clé publique, faite pour être visible
+let mem={votes:{},round:1,opts:null},err='',ready=!DB.url,again=0;
 const mine=()=>{try{return JSON.parse(localStorage.getItem(KEY+'-moi'))||{}}catch{return{}}};
 const rpc=async(f,b={})=>{const r=await fetch(`${DB.url}/rest/v1/rpc/${f}`,{method:'POST',headers:{apikey:DB.key,'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw Error(j.message||'erreur');const m=mine();for(const p in j.votes)if(j.votes[p]===true&&m[p]?.r===j.round)j.votes[p]=m[p].c;return j};
 const store={
   load(){if(!DB.url)try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.votes)mem=s}catch{}return mem},
   save(s){mem=s;try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}},
-  async sync(){if(!DB.url)return;try{const n=await rpc('voyage_lire'),d=JSON.stringify(n)!==JSON.stringify(mem)||err;mem=n;err='';if(d&&me)render(1)}catch{err='Impossible de charger les votes. Vérifie ta connexion.';if(me&&location.hash==='#vote')render(1)}},
+  async sync(){if(!DB.url)return;try{const n=await rpc('voyage_lire'),d=JSON.stringify(n)!==JSON.stringify(mem)||err||!ready;mem=n;err='';ready=true;if(d&&me)render(1)}catch{if(!ready){clearTimeout(again);again=setTimeout(()=>store.sync(),4000)}else if(!err){err='Connexion perdue. Les votes affichés ne sont peut-être pas à jour.';if(me&&location.hash==='#vote')render(1)}}},
   async cast(p,c){if(!DB.url){const s=this.load();return this.save({...s,votes:{...s.votes,[p]:c}})}
     try{const m=mine();m[p]={c,r:mem.round};try{localStorage.setItem(KEY+'-moi',JSON.stringify(m))}catch{}mem=await rpc('voyage_voter',{p_personne:p,p_choix:c,p_tour:mem.round});err=''}
     catch(e){await this.sync();err=e.message==='vote_ferme'?'Le vote est déjà fermé.':e.message==='tour_change'?'Un second tour vient de commencer.':'Ton vote n’est pas enregistré. Vérifie ta connexion et réessaie.'}},
@@ -228,6 +228,7 @@ function dest(d){
 }
 const opts=s=>s.opts||D.map(d=>d.id), closed=s=>P.every(p=>s.votes[p[0]]);
 function vote(){
+  if(!ready){V.innerHTML='<div class="wrap intro"><h1>À toi de choisir</h1><p role="status">Chargement des votes… La première ouverture peut prendre une minute.</p></div>';return}
   const s=store.load(),n=P.filter(p=>s.votes[p[0]]).length,O=opts(s).map(by);
   if(closed(s)){
     const R=O.map(d=>[d,P.filter(p=>s.votes[p[0]]===d.id)]).sort((a,b)=>b[1].length-a[1].length),top=R.filter(r=>r[1].length===R[0][1].length),w=R[0][0];
