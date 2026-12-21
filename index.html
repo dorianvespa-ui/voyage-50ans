@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Voyage des 50 ans</title>
-<meta name="claude:search" content="Site de famille pour choisir un voyage de deux semaines. Chacun choisit son prénom, parcourt huit voyages, dont deux croisières, illustrées comme des affiches de voyage (saison, budget, vol, maisons Airbnb), puis vote. Le vote se ferme quand tout le monde a voté. Sondage de voyage, comparateur de destinations.">
+<meta name="claude:search" content="Site de famille pour choisir un voyage de deux semaines. Chacun choisit son prénom, parcourt huit voyages, dont deux croisières, illustrées comme des affiches de voyage (saison, budget, vol, maisons Airbnb), puis vote en deux tours : plusieurs choix au premier, un seul en finale. Sondage de voyage, comparateur de destinations.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Righteous&display=swap">
 <style>
@@ -31,7 +31,7 @@ svg{display:block;width:100%;height:100%}.wrap{width:min(1180px,100% - 36px);mar
   <div id="strips" aria-hidden="true"></div>
   <div class="wrap">
     <h1>Où part-on pour les 50 ans ?</h1>
-    <p>Deux semaines en famille, huit voyages au choix, un vote chacun. Choisis ton prénom pour entrer.</p>
+    <p>Deux semaines en famille et huit voyages au choix. Au premier tour, vote pour tous ceux qui te plaisent. Choisis ton prénom pour entrer.</p>
     <div id="who"></div>
   </div>
 </section>
@@ -179,15 +179,15 @@ const by=id=>D.find(d=>d.id===id), full=p=>p[1]+(p[2]?` (${p[2]})`:'');
 const KEY='voyage50-v1', DB={url:'https://srbfrwoptmjlhrvbjvfc.supabase.co',key:'sb_publishable_BXVYVBObjQC_Td9mWeyfag_1saBaWrh'}; // clé publique, faite pour être visible
 let mem={votes:{},round:1,opts:null},err='',ready=!DB.url,again=0;
 const mine=()=>{try{return JSON.parse(localStorage.getItem(KEY+'-moi'))||{}}catch{return{}}};
-const rpc=async(f,b={})=>{const r=await fetch(`${DB.url}/rest/v1/rpc/${f}`,{method:'POST',headers:{apikey:DB.key,'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw Error(j.message||'erreur');const m=mine();for(const p in j.votes)if(j.votes[p]===true&&m[p]?.r===j.round)j.votes[p]=m[p].c;return j};
+const rpc=async(f,b={})=>{const r=await fetch(`${DB.url}/rest/v1/rpc/${f}`,{method:'POST',headers:{apikey:DB.key,'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw Error(j.message||'erreur');const m=mine();for(const p in j.votes)if(j.votes[p]===true&&m[p]?.r===j.round)j.votes[p]=[m[p].c].flat();return j};
 const store={
-  load(){if(!DB.url)try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.votes)mem=s}catch{}return mem},
+  load(){if(!DB.url)try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.votes){for(const p in s.votes)s.votes[p]=[s.votes[p]].flat();mem=s}}catch{}return mem},
   save(s){mem=s;try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}},
   async sync(){if(!DB.url)return;try{const n=await rpc('voyage_lire'),d=JSON.stringify(n)!==JSON.stringify(mem)||err||!ready;mem=n;err='';ready=true;if(d&&me)render(1)}catch{if(!ready){clearTimeout(again);again=setTimeout(()=>store.sync(),4000)}else if(!err){err='Connexion perdue. Les votes affichés ne sont peut-être pas à jour.';if(me&&location.hash==='#vote')render(1)}}},
   async cast(p,c){if(!DB.url){const s=this.load();return this.save({...s,votes:{...s.votes,[p]:c}})}
-    try{const m=mine();m[p]={c,r:mem.round};try{localStorage.setItem(KEY+'-moi',JSON.stringify(m))}catch{}mem=await rpc('voyage_voter',{p_personne:p,p_choix:c,p_tour:mem.round});err=''}
-    catch(e){await this.sync();err=e.message==='vote_ferme'?'Le vote est déjà fermé.':e.message==='tour_change'?'Un second tour vient de commencer.':'Ton vote n’est pas enregistré. Vérifie ta connexion et réessaie.'}},
-  async tour(o){if(!DB.url)return this.save({votes:{},round:(this.load().round||1)+1,opts:o});try{mem=await rpc('voyage_second_tour',{p_tour:mem.round});err=''}catch{err='Le second tour n’a pas pu démarrer. Réessaie.'}}
+    try{const m=mine();m[p]={c,r:mem.round};try{localStorage.setItem(KEY+'-moi',JSON.stringify(m))}catch{}mem=await rpc('voyage_choisir',{p_personne:p,p_choix:c,p_tour:mem.round});err=''}
+    catch(e){await this.sync();err=e.message==='vote_ferme'?'Le vote est déjà fermé.':e.message==='tour_change'?'Un nouveau tour vient de commencer. Refais ton choix.':'Ton vote n’est pas enregistré. Vérifie ta connexion et réessaie.'}},
+  async tour(o){if(!DB.url)return this.save({votes:{},round:(this.load().round||1)+1,opts:o});try{mem=await rpc('voyage_second_tour',{p_tour:mem.round});err=''}catch{err='Le tour suivant n’a pas pu démarrer. Réessaie.'}}
 };
 let me=null,pick=null,filt='';
 try{me=localStorage.getItem(KEY+'-me')}catch{}
@@ -201,7 +201,7 @@ const pos=(x,lo,hi)=>`left:${(x[0]-lo)/(hi-lo)*100}%;width:${(x[1]-x[0])/(hi-lo)
 
 function compare(){
   const L=D.filter(d=>!filt||d.s.includes(filt));
-  V.innerHTML=`<div class="wrap"><div class="intro"><h1>Huit voyages, un seul choix</h1><p>Regarde la saison et le budget, puis ouvre une destination pour voir le vol et les maisons. Budgets par personne pour deux semaines, tout compris : vol, maison, repas et activités.</p>
+  V.innerHTML=`<div class="wrap"><div class="intro"><h1>Huit voyages à découvrir</h1><p>Regarde la saison et le budget, puis ouvre une destination pour voir le vol et les maisons. Budgets par personne pour deux semaines, tout compris : vol, maison, repas et activités.</p>
   <div class="filter">${[['','Toutes'],['hiver','Hiver 2027-2028'],['ete','Été 2028']].map(f=>`<button data-f="${f[0]}" aria-pressed="${filt===f[0]}">${f[1]}</button>`).join('')}</div></div>
   ${L.map(d=>`<a class="cmp" href="#${d.id}"><div class="pic">${art(d.art)}</div><div><h3>${d.n}</h3>${tags(d)}</div><div><span class="eur">${eur(d.tot[0])} à ${eur(d.tot[1])}</span><div class="rng"><i style="--k:${d.k};${pos(d.tot,2000,5500)}"></i></div><small>Vol : ${d.f} ${d.fd}</small></div></a>`).join('')}
   <p class="muted">Les barres vont de 2 000 à 5 500 €. Les budgets sont des estimations : seuls les vols s’appuient sur des prix moyens constatés en 2026.</p></div>`;
@@ -212,7 +212,7 @@ function cruise(c){return `<section class="sec"><h2>Le bateau : ${c.ship}</h2><p
   <section class="sec"><h2>Les cabines et ce qui est compris</h2><div class="cru"><div>${c.pr.map(x=>`<div class="pr"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}<p class="muted">Par personne, à deux par cabine, sans l’avion. Il faut 4 ou 5 cabines pour 9.</p><a class="btn" href="${c.url}" target="_blank" rel="noopener">Voir la croisière</a></div><div><h3>Compris</h3><ul>${c.inc.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>En plus</h3><ul>${c.exc.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>`}
 function dest(d){
   const lab=d.labs||['Vol aller-retour','Part de la maison','Repas','Activités et transports'],mx=Math.max(...d.p.map(x=>x[1]));
-  const st=store.load(),cl=closed(st),can=!cl&&opts(st).includes(d.id),mine=st.votes[me]===d.id;
+  const st=store.load(),cl=closed(st),can=!cl&&opts(st).includes(d.id),multi=st.round<2,mine=picks(st).includes(d.id);
   const slot=i=>d.sl?d.sl.includes(i):(d.s.includes('hiver')&&(i<3||i===11))||(d.s.includes('ete')&&(i===6||i===7));
   V.innerHTML=`<div class="hero">${art(d.art)}</div><div class="name"><div class="wrap"><h1>${d.n}</h1><p>${d.l}</p></div></div>
   <div class="key"><div class="sea ${d.s.length>1?'both':d.s[0]}" style="color:#14252c"><b>Quand partir</b><strong>${d.q}</strong>${d.w}</div><div><b>Budget par personne</b><strong>${eur(d.tot[0])} à ${eur(d.tot[1])}</strong>Pour ${P.length} : ${eur(d.tot[0]*P.length)} à ${eur(d.tot[1]*P.length)}, estimation pour deux semaines</div></div>
@@ -224,22 +224,24 @@ function dest(d){
   <section class="sec" style="align-content:start"><h2>Où va l’argent</h2><div class="cost">${d.p.map((x,i)=>`<span>${lab[i]}</span><b>${eur(Math.round(x[0]/10)*10)} à ${eur(Math.round(x[1]/10)*10)}</b><div class="rng"><i style="${pos(x,0,mx)}"></i></div>`).join('')}</div></section></div>
   <div class="two"><section class="sec" style="align-content:start"><h2>Ce qu’on y ferait</h2><ul>${d.plus.map(t=>`<li>${t}</li>`).join('')}</ul></section><section class="sec" style="align-content:start"><h2>À savoir avant de voter</h2><ul>${d.moins.map(t=>`<li>${t}</li>`).join('')}</ul></section></div>
   <section class="sec"><h2>${d.cr?'Et pour les nuits à terre':`Des maisons pour ${P.length}`}</h2><div class="homes">${d.h.map(h=>`<div class="home"><h3>${h[0]}</h3><b>${h[1]}</b><span>${h[2]}</span><span class="muted">${h[3]}</span><a class="btn" href="${h[4]}" target="_blank" rel="noopener">${h[4].includes('airbnb')?'Voir sur Airbnb':'Voir le site'}</a></div>`).join('')}</div><p class="muted">Prix et disponibilités à vérifier une fois les dates choisies.</p></section>
-  <div class="cta"><h2>${mine?'C’est ton vote actuel':cl?'Le vote est terminé':can?'Envie de partir ici ?':'Pas dans le second tour'}</h2><a class="btn go" href="#vote" ${can&&!mine?`data-pick="${d.id}"`:''}>${cl?'Voir le résultat':can&&!mine?'Choisir cette destination':'Aller au vote'}</a></div></div>`;
+  <div class="cta"><h2>${cl?'Ce tour est terminé':!can?'Pas dans la finale':mine?(multi?'Dans tes choix':'C’est ton choix'):'Envie de partir ici ?'}</h2><a class="btn go" href="#vote" ${can&&!mine?`data-pick="${d.id}"`:''}>${cl?'Voir le résultat':can&&!mine?(multi?'Ajouter à mes choix':'Choisir cette destination'):'Aller au vote'}</a></div></div>`;
 }
-const opts=s=>s.opts||D.map(d=>d.id), closed=s=>P.every(p=>s.votes[p[0]]);
+const opts=s=>s.opts||D.map(d=>d.id), sent=s=>Array.isArray(s.votes[me])?s.votes[me]:[], picks=s=>(pick||sent(s)).filter(c=>opts(s).includes(c)),
+// destinations du tour suivant : même règle que dans la base
+next=(s,R)=>{const v=R.filter(r=>r[1].length),rg=r=>v.filter(x=>x[1].length>r[1].length).length+1,g=v.filter(r=>rg(r)<=(s.round<2?3:1)),mx=Math.max(...g.map(rg)),u=g.filter(r=>rg(r)<mx);return s.round<2&&g.length>4&&u.length>1?u:g}, closed=s=>P.every(p=>s.votes[p[0]]);
 function vote(){
   if(!ready){V.innerHTML='<div class="wrap intro"><h1>À toi de choisir</h1><p role="status">Chargement des votes… La première ouverture peut prendre une minute.</p></div>';return}
-  const s=store.load(),n=P.filter(p=>s.votes[p[0]]).length,O=opts(s).map(by);
+  const s=store.load(),n=P.filter(p=>s.votes[p[0]]).length,O=opts(s).map(by),multi=s.round<2;
   if(closed(s)){
-    const R=O.map(d=>[d,P.filter(p=>s.votes[p[0]]===d.id)]).sort((a,b)=>b[1].length-a[1].length),top=R.filter(r=>r[1].length===R[0][1].length),w=R[0][0];
-    if(top.length===1)document.documentElement.style.setProperty('--c',w.c);
-    V.innerHTML=(top.length===1?`<div class="hero">${art(w.art)}</div><div class="name"><div class="wrap"><h1>On part : ${w.n} !</h1><p>${w.q}, ${eur(w.tot[0])} à ${eur(w.tot[1])} par personne</p></div></div>`:`<div class="wrap intro"><h1>Égalité !</h1><p>${top.map(r=>r[0].n).join(', ')} : même nombre de voix. Il faut un second tour entre ces destinations.</p><div><button class="go" data-tour="${top.map(r=>r[0].id).join()}">Lancer le second tour</button></div></div>`)
-    +`<div class="wrap"><section class="sec"><h2>Tout le monde a voté, le vote est fermé</h2><div>${R.map(([d,v])=>`<div class="res"><b>${d.n}</b><div><div class="rng"><i style="--k:${d.k};left:0;width:${v.length/P.length*100}%"></i></div><small class="muted">${v.map(full).join(', ')||'Aucune voix'}</small></div><b>${v.length} voix</b></div>`).join('')}</div></section></div>`;return}
-  const cur=pick&&O.some(d=>d.id===pick)?pick:s.votes[me];
-  V.innerHTML=`<div class="wrap"><div class="intro"><h1>${s.round>1?'Second tour':'À toi de choisir'}</h1><p>Une seule voix par personne. Tu peux changer d’avis tant que le vote est ouvert. Il se ferme tout seul quand les ${P.length} ont voté, et le résultat s’affiche à ce moment-là.</p>
-  <h3 style="margin-top:12px">${n} sur ${P.length} ont voté</h3>${err?`<p role="alert" style="color:light-dark(#b3260c,#ff9a83);font-weight:600">${err}</p>`:''}<div class="ppl">${P.map(p=>`<span class="${s.votes[p[0]]?'ok':''}">${full(p)}${s.votes[p[0]]?' a voté':''}</span>`).join('')}</div></div>
-  <div class="bal">${O.map(d=>`<button class="card" data-c="${d.id}" aria-pressed="${cur===d.id}">${art(d.art)}<div><h3>${d.n}</h3><span>${eur(d.tot[0])} à ${eur(d.tot[1])}</span><small>${d.s.map(x=>x==='ete'?'Été 2028':'Hiver 2027-2028').join(' ou ')}</small></div></button>`).join('')}</div>
-  <div class="bar" style="margin-top:20px"><span>${cur?(s.votes[me]===cur?'Ton vote est enregistré : ':'Ton choix : ')+`<b>${by(cur).n}</b>`:'Choisis une destination ci-dessus'}</span><button class="go" id="ok" ${!cur||s.votes[me]===cur?'disabled':''}>${s.votes[me]?'Changer mon vote':'Valider mon vote'}</button></div></div>`;
+    const R=O.map(d=>[d,P.filter(p=>s.votes[p[0]].includes(d.id))]).sort((a,b)=>b[1].length-a[1].length),top=next(s,R),w=R[0][0],win=top.length<2;
+    if(win)document.documentElement.style.setProperty('--c',w.c);
+    V.innerHTML=(win?`<div class="hero">${art(w.art)}</div><div class="name"><div class="wrap"><h1>On part : ${w.n} !</h1><p>${w.q}, ${eur(w.tot[0])} à ${eur(w.tot[1])} par personne</p></div></div>`:`<div class="wrap intro"><h1>${multi?'Place à la finale !':'Égalité !'}</h1><p>${multi?'Les destinations qui vous ont le plus plu :':'Même nombre de voix pour :'} <b>${top.map(r=>r[0].n).join(', ')}</b>. ${multi?'En finale, chacun ne choisit plus qu’une seule destination.':'Il faut un nouveau tour pour les départager.'}</p>${err?`<p role="alert" style="font-weight:600">${err}</p>`:''}<div><button class="go" data-tour="${top.map(r=>r[0].id).join()}">${multi?'Lancer la finale':'Lancer le nouveau tour'}</button></div></div>`)
+    +`<div class="wrap"><section class="sec"><h2>${multi?'Les résultats du premier tour':'Tout le monde a voté, le vote est fermé'}</h2><div>${R.map(([d,v])=>`<div class="res"><b>${d.n}</b><div><div class="rng"><i style="--k:${d.k};left:0;width:${v.length/P.length*100}%"></i></div><small class="muted">${v.map(full).join(', ')||'Aucune voix'}</small></div><b>${v.length} voix</b></div>`).join('')}</div></section></div>`;return}
+  const cur=picks(s),old=sent(s),same=!!old.length&&cur.length===old.length&&cur.every(c=>old.includes(c)),ailleurs=s.votes[me]===true;
+  V.innerHTML=`<div class="wrap"><div class="intro"><h1>${multi?'Choisis tout ce qui te plaît':s.round>2?'Il faut départager':'La finale'}</h1><p>${multi?`Premier tour : coche autant de destinations que tu veux. Quand les ${P.length} ont voté, les plus choisies vont en finale.`:`Cette fois, une seule destination par personne. Le résultat s’affiche quand les ${P.length} ont voté.`} Tu peux modifier ton vote tant que le tour est ouvert.</p>
+  <h3 style="margin-top:12px">${n} sur ${P.length} ont voté</h3>${err?`<p role="alert" style="color:light-dark(#b3260c,#ff9a83);font-weight:600">${err}</p>`:''}<div class="ppl">${P.map(p=>`<span class="${s.votes[p[0]]?'ok':''}">${full(p)}${s.votes[p[0]]?' a voté':''}</span>`).join('')}</div>${ailleurs?'<p><b>Tu as déjà voté depuis un autre appareil.</b> Si tu votes ici, ce nouveau vote remplacera l’ancien.</p>':''}</div>
+  <div class="bal">${O.map(d=>`<button class="card" data-c="${d.id}" aria-pressed="${cur.includes(d.id)}">${art(d.art)}<div><h3>${cur.includes(d.id)?'✓ ':''}${d.n}</h3><span>${eur(d.tot[0])} à ${eur(d.tot[1])}</span><small>${d.s.map(x=>x==='ete'?'Été 2028':'Hiver 2027-2028').join(' ou ')}</small></div></button>`).join('')}</div>
+  <div class="bar" style="margin-top:20px"><span>${cur.length?(same?'Ton vote est enregistré : ':multi?'Tes choix : ':'Ton choix : ')+`<b>${cur.map(c=>by(c).n).join(', ')}</b>`:multi?'Coche une ou plusieurs destinations ci-dessus':'Choisis une destination ci-dessus'}</span><button class="go" id="ok" ${!cur.length||same?'disabled':''}>${old.length||ailleurs?'Modifier mon vote':multi&&cur.length>1?`Valider mes ${cur.length} choix`:'Valider mon vote'}</button></div></div>`;
 }
 function render(keep){
   $('login').hidden=!!me;$('app').hidden=!me;
@@ -260,9 +262,9 @@ document.addEventListener('click',e=>{
   else if(t.id==='switch'){setMe(null);render();scrollTo(0,0)}
   else if(t.id==='reset'){store.save({votes:{},round:1,opts:null});pick=null;render(1)}
   else if('f' in x){filt=x.f;compare()}
-  else if(x.pick)pick=x.pick;
-  else if(x.c){pick=x.c;vote();V.querySelector(`[data-c="${x.c}"]`).focus({preventScroll:true})}
-  else if(t.id==='ok'){const c=V.querySelector('.card[aria-pressed=true]').dataset.c;t.disabled=true;t.textContent='Enregistrement…';Promise.resolve(store.cast(me,c)).then(()=>{if(!err)pick=null;render(1);if(closed(store.load()))scrollTo(0,0)})}
+  else if(x.pick){const s=store.load();pick=s.round<2?[...picks(s),x.pick]:[x.pick]}
+  else if(x.c){const s=store.load(),c=picks(s);pick=s.round<2?(c.includes(x.c)?c.filter(y=>y!==x.c):[...c,x.c]):[x.c];vote();V.querySelector(`[data-c="${x.c}"]`).focus({preventScroll:true})}
+  else if(t.id==='ok'){const c=picks(store.load());t.disabled=true;t.textContent='Enregistrement…';Promise.resolve(store.cast(me,c)).then(()=>{if(!err)pick=null;render(1);if(closed(store.load()))scrollTo(0,0)})}
   else if(x.tour){t.disabled=true;Promise.resolve(store.tour(x.tour.split(','))).then(()=>render())}
 });
 $('test').hidden=!!DB.url;if(DB.url){setInterval(()=>document.hidden||store.sync(),15000);addEventListener('visibilitychange',()=>document.hidden||store.sync())}
