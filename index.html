@@ -2,277 +2,372 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Voyage des 50 ans</title>
-<meta name="claude:search" content="Site de famille pour choisir un voyage de deux semaines. Chacun choisit son prénom, parcourt huit voyages, dont deux croisières, illustrées comme des affiches de voyage (saison, budget, vol, maisons Airbnb), puis vote en deux tours : plusieurs choix au premier, un seul en finale. Sondage de voyage, comparateur de destinations.">
+<meta name="claude:search" content="Site de famille, deuxième étape : trois voyages finalistes (Laponie, croisière aux Antilles, Bali). Durée conseillée, dates pendant les vacances scolaires, programme jour par jour, activités et budget détaillé, chances de voir des aurores boréales, et sondage des dates.">
+<meta name="theme-color" content="#0b4653">
+<meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Righteous&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191d);--ink:light-dark(#14252c,#eef4f5);--soft:light-dark(#54666d,#a9babf);--line:light-dark(#d3dde0,#2c3b41);--pan:light-dark(#eef4f5,#18252a);--c:#0b4653;--hot:#ff5a3c;--t:light-dark(var(--c),#ffffff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--ink:#14252c;--soft:#54666d;--line:#d3dde0;--pan:#eef4f5;--c:#0b4653;--k:#13959c;--hot:#ff5a3c;--t:var(--c);--vb:#cdeede;--vt:#0c4a30;--eb:#ffe9b8;--et:#553c00;--al:#b3260c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10191d;--ink:#eef4f5;--soft:#a9babf;--line:#2c3b41;--pan:#18252a;--t:#ffffff;--vb:#1d4a37;--vt:#c9f5de;--eb:#4b3a10;--et:#ffe6ad;--al:#ff9a83;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10191d;--ink:#eef4f5;--soft:#a9babf;--line:#2c3b41;--pan:#18252a;--t:#ffffff;--vb:#1d4a37;--vt:#c9f5de;--eb:#4b3a10;--et:#ffe6ad;--al:#ff9a83;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,label,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Righteous,Figtree,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(36px,8vw,64px)}h2{font-size:clamp(25px,4.4vw,34px)}h3{font-size:20px}p{margin:0;max-width:66ch}
 button,.btn{font:600 17px/1.2 Figtree,sans-serif;min-height:48px;padding:12px 20px;border:2px solid transparent;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;color:inherit;background:none}
 .go{background:var(--hot);color:#1d0a05}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 svg{display:block;width:100%;height:100%}.wrap{width:min(1180px,100% - 36px);margin-inline:auto}[hidden]{display:none!important}
+.muted{color:var(--soft);font-size:15px}.eur{font:400 24px/1.1 Righteous,Figtree,sans-serif}a.src{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-
-<style>
-#login{min-height:100svh;background:#0b4653;color:#fff;display:grid;grid-template-rows:minmax(230px,44svh) auto}
-#strips{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;background:#0b4653}
-#login .wrap{padding-block:30px 40px}#login p{margin-top:10px;font-size:18px}
+/* entrée */
+#login{min-height:100svh;background:#0b4653;color:#fff;display:grid;grid-template-rows:minmax(220px,42svh) auto}
+#strips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#login .wrap{padding-block:30px 40px}#login p{margin-top:10px;font-size:18px}
 #who{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin-top:24px}
-#who button{background:#fff;color:#0b4653;min-height:58px;font-size:18px;flex-direction:column}
-#who button:hover{background:#ffd9cf}#who small{font-weight:400;font-size:14px}
-@media(max-width:620px){#strips{grid-template-columns:repeat(4,minmax(0,1fr))}#who{grid-template-columns:1fr 1fr}}
-</style>
-<section id="login" hidden>
-  <div id="strips" aria-hidden="true"></div>
-  <div class="wrap">
-    <h1>Où part-on pour les 50 ans ?</h1>
-    <p>Deux semaines en famille et huit voyages au choix. Au premier tour, vote pour tous ceux qui te plaisent. Choisis ton prénom pour entrer.</p>
-    <div id="who"></div>
-  </div>
-</section>
-
-<style>
-#top{position:sticky;top:0;z-index:5;background:var(--c);color:#fff}
-#top .wrap{display:flex;align-items:center;gap:12px;padding-block:8px}#top b{flex:1}
-#top button,#top .btn{min-height:44px;padding:6px 14px;font-size:15px}#top button{border-color:#ffffff88}
+#who button{background:#fff;color:#0b4653;min-height:58px;font-size:18px;flex-direction:column}@media(hover:hover){#who button:hover{background:#ffd9cf}}#who small{font-weight:400;font-size:14px}
+@media(max-width:620px){#who{grid-template-columns:1fr 1fr}}
+/* barre du haut */
+#top{position:sticky;top:0;z-index:5;background:var(--c);color:#fff}#top .wrap{display:flex;align-items:center;gap:12px;padding-block:8px}#top b{flex:1}
+#top button{min-height:44px;padding:6px 14px;font-size:15px;border-color:#ffffff88}
 #tabs{overflow-x:auto;display:flex;gap:4px;padding:0 max(18px,calc(50vw - 590px));scrollbar-width:none}
-#tabs a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:11px 14px;border-radius:10px 10px 0 0;min-height:46px}
-#tabs a[aria-current]{background:var(--bg);color:var(--ink)}
-#test{background:#ffd9cf;color:#3a1207;font-size:15px}#test .wrap{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding-block:6px}#test button{min-height:44px;padding:4px 0;text-decoration:underline;font-size:15px}
-main{padding-bottom:64px}
-</style>
-<div id="app" hidden>
-  <header id="top"><div class="wrap"><b id="hello"></b><a class="btn go" href="#vote" id="govote">Voter</a><button id="switch" aria-label="Changer de prénom">Changer</button></div><nav id="tabs" aria-label="Destinations"></nav></header>
-  <div id="test"><div class="wrap"><span>Aperçu : votes gardés sur cet appareil.</span><button id="reset">Effacer les votes</button></div></div>
-  <main id="view" tabindex="-1" style="outline:0"></main>
-</div>
-
-<style>
-/* comparer */
-.intro{padding-block:36px 22px;display:grid;gap:12px}.filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.filter button{border-color:var(--line);min-height:46px;padding:8px 16px}.filter [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cmp{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,1.5fr);gap:8px 24px;align-items:center;text-decoration:none;color:inherit;border-top:1px solid var(--line);padding-block:16px}
-.cmp:hover h3{text-decoration:underline}.pic{height:112px;border-radius:10px;overflow:hidden}
-.tag{display:inline-block;font-weight:800;font-size:15px;padding:4px 10px;border-radius:6px;margin:8px 6px 0 0}
-.ete{background:#ffc53d;color:#2f2000}.hiver{background:#bfe3f7;color:#0a2c40}
-.cmp small,.muted{color:var(--soft);font-size:15px}.rng{height:16px;border-radius:8px;background:var(--pan);position:relative;margin-block:8px 6px}.rng i{position:absolute;inset-block:0;border-radius:8px;background:var(--k)}
-.eur{font:400 24px/1.1 Righteous,Figtree,sans-serif}
-@media(max-width:720px){.cmp{grid-template-columns:104px minmax(0,1fr)}.cmp>:last-child{grid-column:1/-1}.pic{height:100px}}
-.vx{font-size:15px;font-weight:400;margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.vx.on b{background:var(--hot);color:#1d0a05;border-radius:6px;padding:3px 9px}.card .vx{padding:0;margin-top:4px}
-/* destination */
-.hero{position:relative;height:clamp(260px,46vw,460px);background:var(--c)}.hero svg{position:absolute;inset:0}
-.name{background:var(--c);color:#fff;padding-block:22px 26px}.name p{font-size:19px;margin-top:8px}
-.key{display:grid;grid-template-columns:1fr 1fr;gap:0}.key>div{padding:28px max(18px,calc(50vw - 590px)) 30px}.key>div:first-child{padding-right:32px}.key>div:last-child{padding-left:32px;background:var(--hot);color:#1d0a05}
-.sea.ete{background:#ffc53d}.sea.hiver{background:#bfe3f7}.sea.both{background:linear-gradient(100deg,#bfe3f7 50%,#ffc53d 50.2%);color:#0a2c40}
-.key strong{font:400 clamp(31px,5.4vw,50px)/1.05 Righteous,Figtree,sans-serif;display:block;margin-block:4px 8px}
-@media(max-width:720px){.key{grid-template-columns:1fr}.key>div,.key>div:first-child,.key>div:last-child{padding:22px 18px 24px}}
-.sec{padding-top:44px;display:grid;gap:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}@media(max-width:800px){.two{grid-template-columns:1fr}}
-.mois{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}.mois div{height:64px;border-radius:6px;display:grid;place-items:center;font-weight:800;border:2px solid var(--k)}
-.m2{background:var(--k);color:#fff}.m1{background:color-mix(in srgb,var(--k) 24%,var(--bg))}.mois .m0{border:2px dashed var(--line);color:var(--soft);font-weight:400}
-.mois span{height:8px;border-radius:4px}.mois .on{background:var(--hot)}
-.leg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px}.leg i{display:inline-block;width:18px;height:18px;border-radius:4px;vertical-align:-3px;margin-right:7px;border:2px solid var(--k)}.leg .m0{border:2px dashed var(--soft)}.leg .on{height:8px;border:0;vertical-align:2px;background:var(--hot)}
-.fly{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:baseline}.fly .eur{white-space:nowrap}
-.cost{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}.cost .rng{grid-column:1/-1;margin-block:4px 14px}.cost b{white-space:nowrap}
-ul{margin:0;padding-left:20px;display:grid;gap:7px}
+#tabs a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:11px 14px;border-radius:10px 10px 0 0;min-height:46px}#tabs a[aria-current]{background:var(--bg);color:var(--ink)}
+#test{background:#ffd9cf;color:#3a1207;font-size:15px}#test .wrap{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;padding-block:4px}#test button{min-width:44px;min-height:44px;padding:4px 10px;font-size:15px}#test a{color:inherit;font-weight:600;padding-block:10px}
+main{padding-bottom:64px}.intro{padding-block:36px 24px;display:grid;gap:12px}.sec{padding-top:48px;display:grid;gap:16px}
+/* accueil */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.tr{display:grid;grid-template-rows:auto 1fr;border-radius:14px;overflow:hidden;background:var(--cc);color:#fff;text-decoration:none}
+.tr .pic{aspect-ratio:8/5;position:relative}.past{position:absolute;top:12px;right:12px;background:#fff;color:#14252c;font:400 20px/1 Righteous,Figtree,sans-serif;padding:10px 15px;border-radius:99px;box-shadow:0 2px 8px #0005}.past.on{background:var(--hot);color:#1d0a05}.tr>div:last-child{padding:20px 20px 22px;display:grid;gap:14px;align-content:start}.tr h2{font-size:28px}.tr dl{margin:0;display:grid;gap:10px}.tr dt{font-size:15px;opacity:.85}.tr dd{margin:0;font-weight:600}.tr dd.eur{font-weight:400}
+.tr .btn{background:#fff;color:var(--cc);margin-top:4px}@media(hover:hover){.tr:hover .btn{background:#ffd9cf}}
+@media(max-width:860px){.trio{grid-template-columns:1fr}.tr .pic{aspect-ratio:2/1}}
+.res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding-block:9px}.res>div{grid-column:1/-1}
+.rng{height:14px;border-radius:7px;background:var(--pan);position:relative}.rng i{position:absolute;inset-block:0;left:0;border-radius:7px;background:var(--k)}
+/* voyage */
+.hero{height:clamp(230px,42vw,430px);background:var(--c)}.name{background:var(--c);color:#fff;padding-block:22px 26px}.name p{font-size:19px;margin-top:8px}
+.key{display:grid;grid-template-columns:1fr 1fr}.key>div{padding:26px max(18px,calc(50vw - 590px)) 28px}.key>div:first-child{padding-right:32px;color:#14252c}.key>div:last-child{padding-left:32px;background:var(--hot);color:#1d0a05}
+.hiv{background:#bfe3f7}.ete{background:#ffc53d}.key strong{font:400 clamp(31px,5.4vw,50px)/1.05 Righteous,Figtree,sans-serif;display:block;margin-block:4px 8px}
+@media(max-width:720px){.key{grid-template-columns:1fr}.key>div,.key>div:first-child,.key>div:last-child{padding:20px 18px 22px}}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}.slot{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;gap:5px;border-color:var(--line);padding:14px 16px;border-radius:12px;font-weight:400}
+.slot b{font-size:18px}.slot small{font-size:15px;color:var(--soft)}.slot[aria-pressed=true]{border-color:var(--k);background:color-mix(in srgb,var(--k) 16%,var(--bg))}.slot[aria-pressed=true] small{color:inherit}
+.prog{list-style:none;margin:0;padding:0;max-width:800px}.prog li{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 18px;padding:0 0 18px 30px}
+.prog li::before{content:'';position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--k)}.prog li:not(:last-child)::after{content:'';position:absolute;left:7px;top:24px;bottom:-2px;width:2px;background:var(--line)}
+.prog li.f::before{background:var(--hot)}.prog b,.prog span{display:block}.prog time{color:var(--soft);font-size:15px;padding-top:1px}
+@media(max-width:560px){.prog li{grid-template-columns:1fr}}
+.act{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 14px;align-items:start;border-top:1px solid var(--line);padding-block:14px;cursor:pointer}.act input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--k)}.act b,.act small{display:block}.act small{font-size:15px;color:var(--soft)}.act>span:last-child{font-weight:800;text-align:right}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:start}@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.bud{width:100%;border-collapse:collapse}.bud td{border-top:1px solid var(--line);padding:12px 0;vertical-align:top}.bud td:last-child{text-align:right;white-space:nowrap;font-weight:800;padding-left:14px}.bud small{display:block;color:var(--soft);font-size:15px}
+.bud .tot td{border-top:3px solid var(--ink);font:400 22px/1.2 Righteous,Figtree,sans-serif}.bud .t2 td{font-weight:600}
+.st{font-weight:600;font-size:14px;border-radius:5px;padding:1px 7px;white-space:nowrap;display:inline-block}.st.v{background:var(--vb);color:var(--vt)}.st.e{background:var(--eb);color:var(--et)}
 .homes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}.home{background:var(--pan);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}.home .btn{margin-top:auto;border-color:var(--t);color:var(--t)}
-.cta{margin-top:48px;background:var(--c);color:#fff;border-radius:14px;padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.cru{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px 40px;background:var(--pan);border-radius:14px;padding:22px}.cru .btn{border-color:var(--t);color:var(--t);margin-top:14px}
-.cru h3{margin-bottom:10px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 20px;border-block:1px solid var(--line);padding-block:20px}.facts .eur{display:block;font-size:30px;color:var(--t)}
-.route{list-style:none;margin:0;padding:0;max-width:760px}.route li{position:relative;display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:0 16px;padding:0 0 20px 30px}.route li::before{content:'';position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--k)}.route .mer::before{background:var(--bg);border:3px solid var(--k);box-sizing:border-box}.route li:not(:last-child)::after{content:'';position:absolute;left:7px;top:21px;bottom:-5px;width:2px;background:var(--k)}.route .hr{font-weight:600;white-space:nowrap}.route .do{grid-column:2/-1;color:var(--soft)}
-@media(max-width:620px){.route li{grid-template-columns:minmax(0,1fr) auto}.route li>.muted{grid-column:1/-1}.route .do{grid-column:1/-1}}
-.deps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:4px 40px}.deps .pr{border-top:1px solid var(--line);padding-top:9px}
-.pr{display:flex;justify-content:space-between;gap:12px;padding-bottom:9px}.pr>b{text-align:right;white-space:nowrap}
-/* vote */
+.cta{margin-top:48px;background:var(--c);color:#fff;border-radius:14px;padding:26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.sty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.st3{border:2px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:9px}.st3.on{border-color:var(--k);background:color-mix(in srgb,var(--k) 14%,var(--bg))}.st3 h3{font-size:26px}.st3 ul{margin:0;padding-left:20px}.st3 .bt{display:grid;gap:8px;margin-top:auto;padding-top:6px}.st3 button{border-color:var(--k)}.st3 [aria-pressed=true]{background:var(--k);color:#fff}.st3 .lk[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#1d0a05}
+@media(max-width:860px){.sty{grid-template-columns:1fr}}
+/* questionnaire et page privée */
+.q{max-width:640px;display:grid;gap:22px}.q label{display:grid;gap:8px;font-weight:600;font-size:19px}.q label small{font-weight:400;font-size:15px;color:var(--soft)}.amt{display:flex;align-items:center;gap:10px;font:400 30px/1 Righteous,Figtree,sans-serif}.q input{font:inherit;width:190px;min-height:60px;padding:8px 14px;border:2px solid var(--soft);border-radius:10px;background:var(--bg);color:inherit}
+.priv{background:#bfe3f7;color:#0a2c40;border-radius:12px;padding:18px 20px;display:grid;gap:8px}.al{color:var(--al);font-weight:600}.q select{font:600 17px/1.2 Figtree,sans-serif;min-height:52px;width:100%;padding:10px 12px;border:2px solid var(--soft);border-radius:10px;background:var(--bg);color:inherit}
+.duo{display:flex;flex-wrap:wrap;gap:10px}.cta .btn:not(.go){border-color:#ffffff99}.vt{background:#fff;color:var(--cc);width:100%;margin-top:6px}.vt.on{background:var(--hot);color:#1d0a05}.vt:disabled{background:none;color:#fff;border-color:#ffffff77;cursor:default}
+.pt{display:inline-block;background:var(--hot);color:#1d0a05;border-radius:99px;padding:1px 10px;font-weight:800;font-size:14px;white-space:nowrap}.pt.z{background:var(--pan);color:var(--soft)}
+.bil{display:grid;gap:40px}.cas{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cas>div{background:var(--pan);border-radius:12px;padding:20px;display:grid;gap:8px;align-content:start}.cas .eur{font-size:30px}@media(max-width:620px){.cas{grid-template-columns:1fr}}
+/* aurores */
+.aur{background:#0b1440;color:#fff;margin-top:48px;padding-block:36px 40px}.aur .wrap{display:grid;gap:18px}.aur .muted{color:#c3cdf0}.nts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nts button{border-color:#7f8fd0;min-height:46px;padding:8px 16px}.nts [aria-pressed=true]{background:#6ff0bd;color:#06231a;border-color:#6ff0bd}
+.am{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.am>div{display:grid;gap:4px;align-content:start}.am .col{height:210px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;border-bottom:2px solid #7f8fd0}.am .col i{display:block;flex-shrink:1;width:100%;border-radius:8px 8px 0 0;background:#3f5bb8}.am .on .col i{background:linear-gradient(#6ff0bd,#23a886)}
+.am .eur{font-size:clamp(24px,5vw,40px)}.am small{font-size:15px;color:#c3cdf0;line-height:1.35}
+@media(max-width:560px){.am{gap:10px}.am .col{height:170px}.am small{font-size:14px}.am b{font-size:15px}}
+.som{display:flex;flex-wrap:wrap;gap:8px;padding-top:20px}.som button{border-color:var(--line);min-height:44px;padding:8px 14px;font-size:16px}section{scroll-margin-top:76px}
+/* bateau */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 20px;border-block:1px solid var(--line);padding-block:20px}.facts .eur{display:block;font-size:30px;color:var(--t)}
+/* dates */
+.grp{margin-top:36px}.grp>.hd{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:8px}.grp .pic{height:72px;border-radius:10px;overflow:hidden}
+.dt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;border-top:1px solid var(--line);padding-block:16px}.dt .tl{grid-column:1/-1;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 16px}.dt .inf b{font-size:18px}.dt .inf span{display:block;color:var(--soft);font-size:15px}
+.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ans button{min-height:46px;padding:8px 14px;border-color:var(--line);font-size:16px;white-space:nowrap}.ans [data-v=o][aria-pressed=true]{background:#1c8a62;border-color:#1c8a62;color:#fff}.ans [data-v=p][aria-pressed=true]{background:#ffc53d;border-color:#ffc53d;color:#2f2000}.ans [data-v=n][aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media(max-width:640px){.dt{grid-template-columns:1fr}}.best{display:inline-block;background:var(--hot);color:#1d0a05;border-radius:6px;padding:2px 9px;font-weight:800;font-size:14px;margin-left:8px;vertical-align:2px}
 .ppl{display:flex;flex-wrap:wrap;gap:8px}.ppl span{padding:7px 13px;border-radius:8px;border:2px dashed var(--line);color:var(--soft);font-size:15px}.ppl .ok{border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
-.bal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.card{padding:0;display:grid;grid-template-rows:140px auto;text-align:left;border:3px solid var(--line);border-radius:14px;overflow:hidden;align-items:stretch;justify-content:stretch}.card div{padding:14px 16px 16px;display:grid;gap:5px;align-content:start}.card[aria-pressed=true]{border-color:var(--hot);box-shadow:0 0 0 3px var(--hot)}.card small{font-weight:400;font-size:15px;color:var(--soft)}
-.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-block:12px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}.go:disabled{opacity:.45;cursor:default}
-.res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding-block:10px}.res div{grid-column:1/-1;grid-row:2}
-</style>
-
+/* iPhone */
+@media(max-width:620px){
+#login{grid-template-rows:24svh auto}#login .wrap{padding-block:18px 24px}#login h1{font-size:32px}#login p{font-size:16px;margin-top:6px}#who{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}#who button{padding:8px 4px;min-height:54px;font-size:17px}#who small{font-size:12px}
+#top{top:-60px}#top .wrap{height:60px}#tabs{gap:0;padding:0 6px;overflow:visible}#tabs a{flex:1 1 auto;text-align:center;font-size:14.5px;padding:12px 3px;white-space:nowrap}
+.intro{padding-block:26px 20px}.sec{padding-top:38px}section{scroll-margin-top:26px}.aur{margin-top:38px}.slot{padding:12px 14px}.slot .eur{font-size:21px}
+}
+@media(max-height:480px){#top{top:-60px}#top .wrap{height:60px}}
+</style></head><body>
+<section id="login" hidden><div id="strips" aria-hidden="true"></div><div class="wrap"><h1>Plus que trois voyages !</h1><p>Le premier tour est terminé. Découvre les trois finalistes en détail, vote pour un ou deux voyages et indique les dates qui te vont. Choisis ton prénom pour entrer.</p><div id="who"></div></div></section>
+<div id="app" hidden>
+<header id="top"><div class="wrap"><b id="hello"></b><button id="switch">Changer de prénom</button></div><nav id="tabs" aria-label="Pages"></nav></header>
+<div id="test"><div class="wrap"><span>Aperçu : rien n’est partagé.</span><a href="#part">Page privée de Dorian (exemple)</a></div></div>
+<main id="view" tabindex="-1" style="outline:0"></main></div>
 <script>{
-/* ---------- Illustrations ---------- */
 const palm=(x,y,s,f='#1f3b2c',lean=30)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-7 0C-4-70 ${lean-14}-130 ${lean}-190L${lean+8}-188C${lean}-120 8-60 9 0Z" fill="#5b3a26"/><g fill="${f}" transform="translate(${lean+4} -190)"><path d="M0 0C-40-34-86-26-112 14C-76-6-38-2 0 0Z"/><path d="M0 0C40-36 88-26 110 16C74-6 38-2 0 0Z"/><path d="M0 0C-52-8-84 26-88 66C-62 32-34 14 0 0Z"/><path d="M0 0C52-8 82 28 84 68C60 34 34 14 0 0Z"/><path d="M0 0C-18-44-54-62-88-58C-52-42-26-24 0 0Z"/><path d="M0 0C16-46 52-64 86-58C52-42 26-24 0 0Z"/><path d="M0 0C-10 26-12 52-2 80C8 52 8 26 0 0Z"/></g></g>`;
 const fir=(x,y,s,f='#0e2036')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-150L30-96H16L44-50H24L56 0H-56L-24-50H-44L-16-96H-30Z" fill="${f}"/><path d="M0-150L30-96H16L6-104ZM16-96L44-50H24L8-62Z" fill="#dfeaf7" opacity=".85"/><path d="M-7 0H7V18H-7Z" fill="#241a1a"/></g>`;
-const aca=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${f}"><path d="M-6 0C-4-50-10-80-46-112L-40-116C-12-96-2-84 2-70C8-90 24-104 50-118L55-113C24-92 10-66 10 0Z"/><path d="M-128-112C-112-146-58-160 0-160C62-160 116-146 130-112C84-124 46-118 0-118C-44-118-88-124-128-112Z"/></g>`;
-const gir=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${f}"><path d="M-52-92C-54-116-20-122 8-124L44-236L38-256L46-254L48-262L53-253C66-252 80-240 86-230C82-222 70-224 62-226L46-108C46-92 44-84 40-78L38 0H28L24-70C4-64-16-66-32-70L-38 0H-48L-50-66C-56-60-58-40-60-30C-64-52-60-76-52-92Z"/></g>`;
 const sky=(id,a,b)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><path fill="url(#${id})" d="M0 0H800V500H0Z"/>`;
 const svg=s=>`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
 const ship=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-150-74H112L128-44H-150Z" fill="#fff"/><path d="M-138-100H84L98-74H-138Z" fill="#eef3f5"/><path d="M-112-124H52L66-100H-112Z" fill="#fff"/><path d="M-70-160H-26L-34-124H-78Z" fill="#ff5a3c"/><path d="M-38-160H-26L-34-124H-46Z" fill="#c93a20"/><path d="M-140-64H112M-128-88H86M-102-112H54" stroke="#5a8aa0" stroke-width="7" stroke-dasharray="9 7"/><path d="M-172-46H188C170-20 150 0 128 10H-150C-164-6-170-26-172-46Z" fill="#163a5c"/><path d="M-172-46H188L183-38H-171Z" fill="#fff"/></g>`;
 const roof=(y,w)=>`<path d="M${400-w} ${y}C${400-w*.5} ${y-6} ${400-w*.3} ${y-26} ${400-w*.24} ${y-34}H${400+w*.24}C${400+w*.3} ${y-26} ${400+w*.5} ${y-6} ${400+w} ${y}Z" fill="#33211f"/><path d="M400 ${y-34}H${400+w*.24}C${400+w*.3} ${y-26} ${400+w*.5} ${y-6} ${400+w} ${y}H400Z" fill="#573530"/><path d="M${400-w*.2} ${y}H${400+w*.2}V${y+16}H${400-w*.2}Z" fill="#c9482b"/>`;
 const ART={
 bali:svg(sky('s1','#ff9f5a','#ffe3a6')+`<circle cx="545" cy="170" r="62" fill="#fff3cf"/><path d="M0 330C110 300 190 170 262 150C330 190 380 290 520 320L800 300V500H0Z" fill="#c98a68"/><path d="M262 150C330 190 380 290 520 320L330 340Z" fill="#a96f58"/><path d="M0 340C200 300 420 350 800 290V500H0Z" fill="#7fa04a"/>`+[300,266,234,204,176].map((y,i)=>roof(y+30,86-i*13)).join('')+`<path d="M352 330H448V372H352Z" fill="#7b4a3a"/><path d="M400 330H448V372H400Z" fill="#5d362c"/><path d="M0 390C180 350 360 400 800 342V500H0Z" fill="#5a8a3c"/><path d="M0 424C220 384 460 436 800 384V500H0Z" fill="#3d7337"/><path d="M0 458C240 420 500 474 800 428V500H0Z" fill="#24592f"/><path d="M0 390C180 350 360 400 800 342M0 424C220 384 460 436 800 384M0 458C240 420 500 474 800 428" fill="none" stroke="#d6e58a" stroke-width="4"/>`+palm(650,420,1.1,'#17402a',-26)+palm(150,430,.9,'#17402a')),
-dom:svg(sky('s2','#4fc3dd','#e2f8f0')+`<circle cx="230" cy="120" r="46" fill="#fff6c9"/><path d="M0 250H800V400H0Z" fill="#1696b4"/><path d="M0 292H800V400H0Z" fill="#2fb7c4"/><path d="M0 334C200 320 420 352 800 326V420H0Z" fill="#7fdccf"/><path d="M560 250L640 214L800 200V252H560Z" fill="#2f7f62"/><path d="M0 372C240 338 480 384 800 352V500H0Z" fill="#fbe3ae"/><path d="M0 430C260 392 560 440 800 404V500H0Z" fill="#f0cb86"/><path d="M180 262L244 262L232 278H192Z" fill="#c43d2a"/><path d="M212 258V196L248 252Z" fill="#fff"/>`+palm(350,430,1.75,'#15684e',62)+palm(690,440,1.15,'#0f5743',-40)+`<path d="M330 440C400 426 470 430 520 444C460 452 390 454 330 440Z" fill="#cfa565"/>`),
-cr:svg(sky('s3','#f4764a','#ffd9a3')+`<path d="M392 118C360 92 384 60 420 66C424 32 474 30 482 60C520 52 536 92 504 106C470 122 430 112 414 128Z" fill="#fff0df"/><path d="M110 380C250 330 330 190 378 128H424C470 190 560 330 700 380Z" fill="#5c3b4d"/><path d="M424 128C470 190 560 330 700 380H470C450 280 420 200 404 128Z" fill="#432a3c"/><path d="M378 128H424L416 152L402 142L390 158Z" fill="#ff5a2a"/><path d="M0 340C120 290 210 350 330 330C470 300 620 360 800 300V500H0Z" fill="#2e7a4f"/><path d="M0 394C160 340 280 410 420 380C560 350 680 400 800 360V500H0Z" fill="#1c5c40"/>`+palm(170,430,1,'#0f4030')+palm(640,440,1.2,'#0f4030',-34)+`<path d="M0 470C140 420 300 470 420 450C560 426 700 470 800 436V500H0Z" fill="#0c3528"/><g fill="#15523b"><path d="M300 500C290 440 320 400 372 386C366 440 350 480 330 500Z"/><path d="M470 500C484 440 452 400 404 392C408 440 424 480 446 500Z"/></g>`),
 lap:svg(sky('s4','#0b1440','#2b4a86')+`<defs><linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7dffc8" stop-opacity="0"/><stop offset=".7" stop-color="#52f0b0" stop-opacity=".85"/><stop offset="1" stop-color="#8affd8" stop-opacity="0"/></linearGradient></defs><g fill="#fff">${[[60,60],[140,130],[240,40],[330,96],[470,44],[610,80],[700,36],[752,150],[520,130]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.4"/>`).join('')}</g><path d="M0 60C160 0 260 130 420 70C560 20 660 110 800 40V210C660 270 560 170 420 236C260 300 160 170 0 240Z" fill="url(#au)"/><path d="M0 150C200 90 300 190 470 140C620 96 700 170 800 130V240C690 290 600 210 470 262C300 310 190 220 0 290Z" fill="url(#au)" opacity=".6"/><path d="M0 340C160 270 300 330 420 316C560 296 680 330 800 280V500H0Z" fill="#8fb0d8"/>`+fir(110,390,1)+fir(200,372,.7)+fir(640,380,1.05)+fir(730,396,1.25)+`<path d="M0 392C200 352 400 402 800 362V500H0Z" fill="#dbe8f6"/><path d="M322 330H482V404H322Z" fill="#6b3a26"/><path d="M322 346H482M322 364H482M322 384H482" stroke="#4d2718" stroke-width="4"/><path d="M296 336L402 262L508 336L498 344L402 282L306 344Z" fill="#f4f9ff"/><path d="M322 332L402 280L482 332Z" fill="#59301f"/><path d="M344 350H378V382H344ZM426 350H460V382H426Z" fill="#ffd257"/><path d="M390 350H414V404H390Z" fill="#33180f"/><path d="M0 440C260 396 520 462 800 414V500H0Z" fill="#fff"/><path d="M340 408H470L520 440C450 450 380 436 330 430Z" fill="#ffe7a0" opacity=".55"/>`),
-sa:svg(sky('s5','#f08a24','#ffe0a0')+`<circle cx="400" cy="214" r="84" fill="#fff0c2"/><path d="M0 330L90 306L150 216L170 208H560L590 224L640 300L800 322V500H0Z" fill="#b5623a"/><path d="M420 208H560L590 224L640 300L800 322V350H470Z" fill="#934a2f"/><path d="M0 344C240 310 520 360 800 326V500H0Z" fill="#d99236"/><path d="M0 396C260 360 520 410 800 376V500H0Z" fill="#b56a1f"/>`+aca(630,404,1.15,'#4a2413')+aca(120,392,.8,'#6d3517')+gir(400,436,1.1,'#3b1c10')+gir(290,420,.7,'#5a2c14')+`<path d="M0 452C240 418 520 470 800 436V500H0Z" fill="#6b3612"/>`),
-ant:svg(sky('s7','#38b6d8','#fdf0c4')+`<circle cx="610" cy="120" r="50" fill="#fff8d6"/><path d="M0 268L120 250L214 92C224 82 236 84 244 96L330 236L384 150C392 142 402 144 408 152L488 268Z" fill="#2c7d58"/><path d="M232 88L244 96L330 236L346 268H262C270 200 258 140 232 88ZM400 146L408 152L488 268H424C430 220 420 180 400 146Z" fill="#1d5f45"/><path d="M0 264H800V500H0Z" fill="#1391b0"/><path d="M0 330C220 316 500 342 800 322V500H0Z" fill="#2cb9c0"/>`+ship(440,356,1.15)+`<path d="M250 372C380 360 520 362 690 374" stroke="#d6fbf4" stroke-width="6" fill="none"/><path d="M0 452C240 410 520 466 800 426V500H0Z" fill="#fbe0a6"/>`+palm(120,470,1.35,'#0f5743',30)+palm(720,470,1.1,'#15684e',-46)),
-gre:svg(sky('s8','#2f86d6','#ffe9d2')+`<circle cx="180" cy="130" r="44" fill="#fff7dc"/><path d="M0 268H800V500H0Z" fill="#1f63b4"/><path d="M0 268C60 250 150 236 230 268Z" fill="#7d8fae"/><path d="M0 340C240 326 480 352 800 334V500H0Z" fill="#2c7fcb"/>`+ship(190,350,.92)+`<path d="M30 364C140 352 260 354 390 366" stroke="#d5ecff" stroke-width="6" fill="none"/><g transform="translate(-130 0)"><path d="M940 150L800 210L640 262L560 330L500 420L430 500H940Z" fill="#8d5b4a"/><path d="M940 230L800 300L700 340L600 430L570 500H940Z" fill="#6f4338"/><path d="M810 330H890V500H810Z" fill="#fff"/><path d="M866 330H890V500H866Z" fill="#cfdcec"/><path d="M828 358H848V390H828Z" fill="#1a55b0"/><g fill="#fff"><path d="M600 230H690V330H600ZM690 262H800V380H690ZM540 316H640V404H540ZM470 398H590V500H470ZM590 380H720V500H590Z"/><path d="M604 230A41 41 0 0 1 686 230Z" fill="#1a55b0"/><path d="M642 176H648V192H642Z"/><path d="M494 398A36 36 0 0 1 566 398Z" fill="#1a55b0"/></g><g fill="#cfdcec"><path d="M664 230H690V330H664ZM616 316H640V404H616ZM562 398H590V500H562ZM690 380H720V500H690Z"/></g><g fill="#1a55b0"><path d="M622 262H642V292H622ZM714 292H734V322H714ZM756 292H776V322H756ZM562 344H580V372H562ZM510 436H532V500H510ZM620 420H640V450H620ZM656 420H676V450H656Z"/></g><g fill="#e0427e"><circle cx="592" cy="396" r="15"/><circle cx="610" cy="386" r="12"/><circle cx="704" cy="372" r="13"/></g></g>`),
-tz:svg(sky('s6','#c4456b','#ffc98f')+`<path d="M60 300C190 270 290 152 352 132C390 122 430 124 462 138C520 164 620 270 760 300Z" fill="#6f3f6e"/><path d="M462 138C520 164 620 270 760 300H470C480 240 470 180 440 128Z" fill="#54305a"/><path d="M302 170C322 148 336 138 352 132C390 122 430 124 462 138C478 146 494 160 512 178L488 172L470 190L446 168L420 194L396 166L366 190L344 168Z" fill="#fff"/><path d="M0 296H800V500H0Z" fill="#1f8f9c"/><path d="M0 344C220 332 480 356 800 338V500H0Z" fill="#3bb5b4"/><path d="M0 446C240 408 520 462 800 422V500H0Z" fill="#ffe2b5"/><path d="M296 372H514C500 402 478 412 452 412H350C322 412 306 396 296 372Z" fill="#4a2418"/><path d="M296 372H514L510 382H300Z" fill="#7b412a"/><path d="M396 372V176H404V372Z" fill="#33170f"/><path d="M332 262C400 186 460 150 506 134C520 220 500 310 470 356C430 330 380 296 332 262Z" fill="#fff4e0"/><path d="M506 134C520 220 500 310 470 356C462 280 474 200 506 134Z" fill="#e9c9a4"/><path d="M326 268L510 128" stroke="#33170f" stroke-width="6"/><path d="M280 424C380 414 460 414 540 426" stroke="#c9f2ea" stroke-width="5" fill="none"/>`+palm(700,458,1.2,'#1d3b33',-46))};
-
-let uid=0;const art=k=>{uid++;return ART[k].replace(/(id="|url\(#)(s\d|au)/g,`$1$2-${uid}`)}; // identifiants uniques à chaque dessin
-
-/* ---------- Données ---------- */
-const NIGHTS=14, A='https://www.airbnb.com/rooms/';
-// b : vol, maison par nuit pour toute la famille, repas, activités et transports (mini, maxi, par personne)
-const D=[
-{id:'bali',art:'bali',n:'Bali',c:'#0c5c44',k:'#1c8a62',s:['ete'],q:'Été 2028',w:'Juillet-août, saison sèche, environ 27 à 30 °C',m:[0,0,0,1,2,2,2,2,2,1,0,0],
- l:'Rizières, temples et plages',f:'17 à 20 h',fd:'une escale au minimum',fp:[['Juillet-août','1 000 à 1 300 €']],src:'https://www.vivreenindonesie.fr/guides/vol-bali',
- b:[[1000,1300],[350,700],[450,700],[400,700]],plus:['Une semaine à Ubud, entre rizières et temples','Une semaine à la mer, vers Canggu','Villas avec piscine à prix raisonnable'],moins:['Le trajet le plus long de la liste','Décalage horaire de 6 h en été'],
- h:[['Villa Seraya','Ubud','5 chambres, 6 lits, 10 personnes','Piscine avec jacuzzi et vue sur la jungle. Notée 4,76.',A+'1312662892726746710'],['Rumah Gemuruh','Ubud','5 chambres, 5 lits, 10 personnes','Grande piscine et salle de cinéma. Notée 5 sur 10 avis.',A+'1735886097774323747'],['Villa familiale','Canggu','5 chambres, 6 lits, 10 personnes','Piscine, petit-déjeuner, plage à 10 min en voiture.','https://www.airbnb.co.in/rooms/1221226168492291167']]},
-{id:'dominicaine',art:'dom',n:'République dominicaine',c:'#07617c',k:'#0f8fb0',s:['hiver'],q:'Hiver 2027-2028',w:'De décembre à mars, environ 28 °C',m:[2,2,2,2,1,1,1,0,0,0,1,2],
- l:'Le soleil et la plage en plein hiver',f:'9 h',fd:'environ, en vol direct',fp:[['Décembre','940 €']],src:'https://www.ou-et-quand.net/vols/republique-dominicaine/punta-cana/mois/decembre/',
- b:[[850,1100],[500,1000],[500,750],[370,600]],plus:['Plages de Las Terrenas ou de Punta Cana','Baleines dans la baie de Samaná, de mi-janvier à mars','Vol direct, tout le monde se repose'],moins:['Quelques averses possibles à Las Terrenas','À éviter en été : saison cyclonique'],
- h:[['Villa Poupone','Las Terrenas','5 chambres, 10 personnes','Directement sur la plage, piscine et personnel sur place.',A+'771753629370834000'],['Maison près de Las Ballenas','Las Terrenas','5 chambres, 5 lits, 10 personnes','Piscine, plage à 5 min à pied.',A+'1011674545105102441'],['Villa Waterfall','Punta Cana','5 chambres, 5 lits, 10 personnes','Piscine, chef sur demande. Notée 4,98 sur 60 avis.',A+'45822696']]},
-{id:'costa-rica',art:'cr',n:'Costa Rica',c:'#8c3217',k:'#cf5327',s:['hiver','ete'],q:'Hiver ou été',w:'Fin décembre : saison sèche. Juillet-août : quelques averses. Environ 30 °C.',m:[2,2,2,2,1,1,1,1,0,0,1,2],
- l:'Volcan, forêt tropicale et plages du Pacifique',f:'11 h 30',fd:'environ, en direct selon la saison',fp:[['Décembre','1 077 €'],['Juillet','1 171 €']],src:'https://www.ou-et-quand.net/vols/costa-rica/san-jose/mois/decembre/',
- b:[[1000,1400],[500,1000],[500,750],[500,800]],plus:['Une semaine près du volcan Arenal','Une semaine de plage et de surf à Tamarindo','Singes, paresseux, toucans et tyroliennes'],moins:['Un vol parmi les plus chers de la liste','Longues routes entre les étapes'],
- h:[['Maison zen','La Fortuna','5 chambres, 10 lits, 16 personnes','Piscine et terrasse face au volcan Arenal.',A+'908005993885704265'],['Casa Quebracho','Tamarindo','5 chambres, 6 lits, 12 personnes','Piscine, ménage et petit-déjeuner, plage à 10 min à pied.',A+'1012359862727202553'],['Villa vue océan','Tamarindo','5 chambres, 7 lits, 10 personnes','Piscine à débordement, jacuzzi. Notée 5 sur 20 avis.',A+'952379598769609638']]},
-{id:'laponie',art:'lap',n:'Laponie finlandaise',c:'#1b2a66',k:'#4a66c9',s:['hiver'],q:'Hiver 2027-2028',w:'De décembre à mars, neige garantie ou presque, souvent -5 à -15 °C',m:[2,2,2,1,0,0,0,0,0,0,1,2],
- l:'Aurores boréales, sauna et village du Père Noël',f:'3 h 30',fd:'environ, en vol direct',fp:[['Décembre','389 €'],['Février','347 €']],src:'https://www.ou-et-quand.net/vols/laponie/rovaniemi/',
- b:[[350,600],[450,1100],[600,850],[750,1140]],plus:['Chiens de traîneau, motoneige et rennes','Aurores boréales les nuits dégagées','Un vol court et abordable'],moins:['Grand froid et journées très courtes en décembre','Deux semaines, c’est long, et les activités coûtent cher'],
- h:[['Santa’s Hideaway','Rovaniemi','5 chambres, 6 lits, 12 personnes','Sauna et jacuzzi, près du village du Père Noël.',A+'1000624090005212626'],['Maison vue sur lac','Rovaniemi','5 chambres, 6 lits, 10 personnes','Jacuzzi extérieur, salle de jeux, centre à 3,5 km.',A+'16304962']]},
-{id:'afrique-du-sud',art:'sa',n:'Afrique du Sud',c:'#7d3c0c',k:'#c06a1a',s:['ete'],q:'Été 2028',w:'Juillet-août, saison sèche au Kruger, environ 12 à 23 °C',m:[1,1,1,1,2,2,2,2,2,1,1,1],
- l:'Safari au Kruger, puis Le Cap et l’océan',f:'11 h',fd:'environ, en direct jusqu’à Johannesburg',fp:[['Juillet','973 €'],['Août','1 024 €']],src:'https://www.ou-et-quand.net/vols/afrique-du-sud/mois/juillet/',
- b:[[950,1250],[350,850],[400,650],[600,950]],plus:['Une maison au milieu des girafes et des zèbres','Safari avec vos propres voitures, moins cher','Presque aucun décalage horaire'],moins:['Frais et parfois pluvieux au Cap en juillet-août','Paludisme possible au Kruger : voir un médecin avant'],
- h:[['Giraffe Oasis','Marloth Park, près du Kruger','5 chambres, 9 lits, 14 personnes','Piscine et terrasse pour observer les animaux.',A+'1364148313091300511'],['Les 3 Marulas','Marloth Park, près du Kruger','5 chambres, 7 lits, 10 personnes','Petite piscine, Kruger à 20 min. Notée 4,35 sur 26 avis.',A+'7464290'],['One on Houghton','Camps Bay, Le Cap','5 chambres, 5 lits, 10 personnes','Piscine, plage à 450 m. Notée 4,79 sur 63 avis.',A+'2015634']]},
-{id:'tanzanie',art:'tz',n:'Tanzanie et Zanzibar',c:'#74264f',k:'#b8437d',s:['ete'],q:'Été 2028',w:'Juillet-août, saison sèche, environ 28 °C à Zanzibar',m:[1,1,0,0,0,2,2,2,2,2,0,1],hn:9,
- l:'Grand safari au Serengeti, puis plage à Zanzibar',f:'11 h',fd:'ou plus, puis un vol intérieur',fp:[['Juillet','905 €'],['Août','1 016 €']],src:'https://vivreazanzibar.fr/voyage/billet-avion-zanzibar',
- b:[[1000,1300],[300,700],[250,450],[1450,3050]],plus:['5 nuits de safari organisé : Serengeti et Ngorongoro','9 nuits dans une maison au bord de l’eau','Le safari le plus spectaculaire, puis une mer chaude'],moins:['La destination la plus chère','Paludisme : voir un médecin avant le départ'],
- h:[['Mikoko Villa','Jambiani, Zanzibar','5 chambres, 7 lits, 12 personnes','Bord de mer (accès rocheux), deux piscines. Notée 4,95 sur 20 avis.',A+'1307272949017599155'],['Villa Jasmine','Bwejuu, Zanzibar','5 chambres, 13 personnes','Sur la plage de sable, piscine, chef en option. Site du propriétaire.','https://zanzibaroceanvillas.com/jasmine-villa/']]},
-{id:'croisiere-antilles',art:'ant',n:'Croisière aux Antilles',tab:'Croisière Antilles',c:'#0a5a63',k:'#13959c',s:['hiver'],q:'Hiver 2027-2028',w:'De décembre à mars, saison sèche, environ 28 °C',m:[2,2,2,2,1,1,1,0,0,0,1,2],hn:7,
- l:'Une semaine en mer, puis une semaine en Martinique',f:'9 h',fd:'environ, en direct jusqu’à Fort-de-France',fp:[['Décembre','733 €']],src:'https://www.ou-et-quand.net/vols/martinique/fort-de-france/mois/decembre/',
- cr:{ship:'MSC World Asia',by:'MSC Croisières',nn:'7 nuits, au départ de Fort-de-France',
-  about:'Un paquebot géant tout neuf, mis en service en décembre 2026. Pensé pour les familles, avec beaucoup d’activités à bord.',
-  facts:[['2026','mise en service'],['333 m','de long, 22 ponts'],['6 758','passagers au maximum'],['2 582','cabines'],['7','piscines et 13 bains à remous'],['Plus de 40','restaurants, bars et salons']],
-  fun:'Toboggan géant de 81 m, balançoire à 50 m au-dessus de la mer, spa, salle de sport et spectacles.',
-  it:[['Sam. 22 janv.','Fort-de-France, Martinique','Départ 23 h','Embarquement et première soirée à bord'],['Dim. 23 janv.','Pointe-à-Pitre, Guadeloupe','8 h à 19 h','Plages de Sainte-Anne ou forêt de Basse-Terre'],['Lun. 24 janv.','Castries, Sainte-Lucie','8 h à 18 h','Les Pitons et leurs plages'],['Mar. 25 janv.','Bridgetown, Barbade','8 h à 20 h','Nager avec les tortues, vieille ville'],['Mer. 26 janv.','Kingstown, Saint-Vincent','9 h à 18 h','Les Grenadines en bateau'],['Jeu. 27 janv.','Journée en mer','','Piscines, spa et activités à bord'],['Ven. 28 janv.','Saint-Georges, Grenade','8 h à 18 h','Plage de Grand Anse, plantations d’épices'],['Sam. 29 janv.','Fort-de-France, Martinique','Arrivée 7 h','Puis 7 nuits dans la villa']],
-  itn:'Programme du départ du 22 janvier 2028. Les horaires peuvent encore changer.',
-  dates:[['11 déc. 2027','Îles du Sud','808 €'],['25 déc. 2027','Îles du Sud','1 538 €'],['1er janv. 2028','Îles du Nord','808 €'],['15 janv. 2028','Îles du Nord','788 €'],['22 janv. 2028','Îles du Sud','788 €'],['12 févr. 2028','Îles du Nord','988 €'],['19 févr. 2028','Îles du Sud et Dominique','1 038 €'],['4 mars 2028','Îles du Sud','808 €']],
-  dn:'Prix « à partir de » par personne en cabine de base, sans l’avion. Îles du Sud : le programme ci-dessus, parfois dans un autre ordre. Îles du Nord : Saint-Martin, Antigua, Saint-Kitts et Dominique. Le départ de Noël coûte environ 750 € de plus et dépasse donc le budget affiché.',
-  pr:[['Cabine de base','dès 788 €'],['Balcon, notre estimation','1 100 à 1 300 €'],['Yacht Club, suite avec majordome','dès 2 735 €']],
-  inc:['Cabine et repas au restaurant principal et au buffet','Piscines, spectacles et clubs enfants'],exc:['L’avion','Boissons, Wi-Fi et restaurants de spécialités','Excursions','Frais de service : 12 € par adulte et par nuit'],url:'https://www.croisieres.fr/f-12774752-msc-msc-world-asia-antilles'},
- b:[[650,850],[250,500],[180,300],[280,400]],x:[1100,1300],labs:['Vol aller-retour','Croisière avec balcon','Maison en Martinique','Repas à terre','Excursions, boissons, voiture'],plus:['Une île différente presque chaque jour','Piscines, spectacles et repas compris à bord','Puis une villa en Martinique, pour se poser ensemble'],moins:['Un très gros navire, avec beaucoup de monde','4 ou 5 cabines à réserver pour 9','Escales courtes, une journée au maximum'],
- h:[['Villa Colibri','Sainte-Luce, Martinique','5 chambres, 6 lits, 10 personnes','Piscine et jardin tropical, plage à 300 m à pied.','https://www.airbnb.fr/rooms/29100252'],['Villa Blanche du Diamant','Le Diamant, Martinique','5 chambres, 6 lits, 10 personnes','Piscine à débordement et vue mer, à 800 m de la plage.','https://www.airbnb.fr/rooms/20688108'],['Villa Ti Paradis','Les Trois-Îlets, Martinique','5 chambres, 6 lits, 10 personnes','Piscine privée, vue sur la baie. Notée 4,29 sur 49 avis.','https://www.airbnb.fr/rooms/28129025']]},
-{id:'croisiere-grece',art:'gre',n:'Croisière en Grèce et Turquie',tab:'Croisière Grèce',c:'#174a94',k:'#2f74cf',s:['ete'],q:'Août 2028',w:'Départ repéré le 10 août. Grand soleil, souvent plus de 30 °C',m:[0,0,0,1,2,2,1,1,2,2,0,0],hn:4,sl:[7],
- l:'Dix nuits en mer, puis quatre nuits près d’Athènes',f:'3 h 15',fd:'environ, en vol direct',fp:[['Juillet','200 €'],['Août','288 €']],src:'https://www.ou-et-quand.net/vols/grece/athenes/',
- cr:{ship:'Celebrity Infinity',by:'Celebrity Cruises',nn:'10 nuits, au départ d’Athènes',
-  about:'Un bateau bien plus petit et plus calme, au service soigné. L’ambiance est plutôt adulte, sans parc aquatique.',
-  facts:[['2001','mise en service, rénové en 2024'],['294 m','de long, 12 ponts'],['2 170','passagers, 2 604 au maximum'],['1 085','cabines'],['3','piscines, dont une couverte'],['4','restaurants de spécialités']],
-  fun:'Spa, solarium réservé aux adultes, cinéma, spectacles et casino. Club enfants de 3 à 12 ans et espace pour les 13 à 17 ans.',
-  it:[['Jeu. 10 août','Athènes, port du Pirée','Départ 17 h','Embarquement'],['Ven. 11 août','Mykonos','7 h à 18 h','Moulins, ruelles blanches et plages'],['Sam. 12 août','Thessalonique','10 h à 21 h','Front de mer, Tour Blanche et tavernes'],['Dim. 13 août','Journée en mer','','Piscines, spa et activités à bord'],['Lun. 14 août','Istanbul, Turquie','Arrivée 7 h','Sainte-Sophie, Mosquée bleue, nuit à quai'],['Mar. 15 août','Istanbul, Turquie','Départ 20 h','Grand Bazar et croisière sur le Bosphore'],['Mer. 16 août','Journée en mer','','Repos à bord'],['Jeu. 17 août','Éphèse, port de Kusadasi','8 h à 18 h','L’une des plus belles cités antiques'],['Ven. 18 août','Rhodes','9 h à 19 h','Cité médiévale et plages'],['Sam. 19 août','Santorin','7 h à 19 h','Oia, les dômes bleus et la caldeira'],['Dim. 20 août','Athènes, port du Pirée','Arrivée 5 h','Puis 4 nuits dans la villa']],
-  itn:'Escales du départ du 10 août 2028. Les horaires sont ceux du même circuit en octobre 2028 : ils sont donc indicatifs.',
-  pr:[['Cabine de base','dès 1 688 €'],['Vue mer','environ 2 170 €'],['Balcon','environ 3 075 €']],
-  inc:['Cabine et repas au restaurant principal et au buffet','Eau, thé, café et spectacles','Salle de sport et club enfants en journée'],exc:['L’avion','Boissons et Wi-Fi, sauf avec le tarif tout compris','Restaurants de spécialités','Excursions et pourboires'],url:'https://www.destockagecroisieres.fr/croisieres/grece-croatie-adriatique/embarquement-athenes-le-piree/celebrity-cruises/celebrity-infinity/id-8035804.html'},
- b:[[250,400],[500,1000],[120,200],[380,650]],x:[2170,3075],labs:['Vol aller-retour','Croisière, vue mer ou balcon','Maison près d’Athènes','Repas à terre','Excursions, boissons, pourboires'],plus:['Santorin, Mykonos et Istanbul dans le même voyage','Un bateau à taille plus humaine et un service soigné','Le vol le plus court et le moins cher de la liste'],moins:['Très chaud et très fréquenté en août','Au-dessus de 2 500 € par personne, même sans balcon','Un bateau de 2001, tombé deux fois en panne, en juillet 2025 et en février 2026'],
- h:[['Villa panoramique','Lagonissi, près d’Athènes','8 lits, 11 personnes','Vue mer, plage à 5 ou 10 min en voiture.',A+'636915989731749661'],['Villa Vouliagmeni','Vouliagmeni, près d’Athènes','12 personnes, 700 m²','Sur trois étages, à 1,5 km de la mer.',A+'1122912619958509835'],['Villa Lagonissi','Lagonissi, près d’Athènes','4 chambres, 10 personnes','Piscine privée et vue mer, plage à 2 min en voiture.',A+'24410946']]}];
-const P=[['patrick','Patrick'],['maman','Maman'],['suzanne','Suzanne'],['dorian','Dorian'],['val','Val'],['eva','Eva'],['leo','Léo'],['noah','Noa'],['eva2','Eva','la petite sœur']];
-const MO=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'], ST=['à éviter','possible','idéal'];
-const eur=n=>n.toLocaleString('fr-FR')+' €';
-for(const d of D){d.p=d.b.map((x,i)=>i===1?x.map(v=>v*(d.hn||NIGHTS)/P.length):x);if(d.x)d.p.splice(1,0,d.x);d.tot=[0,1].map(j=>Math.round(d.p.reduce((s,x)=>s+x[j],0)/100)*100)}
-const by=id=>D.find(d=>d.id===id), full=p=>p[1]+(p[2]?` (${p[2]})`:'');
-
-/* ---------- Stockage : seul bloc à remplacer pour mettre les votes en commun ---------- */
-const KEY='voyage50-v1', DB={url:'https://srbfrwoptmjlhrvbjvfc.supabase.co',key:'sb_publishable_BXVYVBObjQC_Td9mWeyfag_1saBaWrh'}; // clé publique, faite pour être visible
-let mem={votes:{},round:1,opts:null},err='',ready=!DB.url,again=0;
-const mine=()=>{try{return JSON.parse(localStorage.getItem(KEY+'-moi'))||{}}catch{return{}}};
-const rpc=async(f,b={})=>{const r=await fetch(`${DB.url}/rest/v1/rpc/${f}`,{method:'POST',headers:{apikey:DB.key,'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw Error(j.message||'erreur');const m=mine();for(const p in j.votes)if(j.votes[p]===true&&m[p]?.r===j.round)j.votes[p]=[m[p].c].flat();return j};
-const store={
-  load(){if(!DB.url)try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.votes){for(const p in s.votes)s.votes[p]=[s.votes[p]].flat();mem=s}}catch{}return mem},
-  save(s){mem=s;try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}},
-  async sync(){if(!DB.url)return;try{const n=await rpc('voyage_lire'),d=JSON.stringify(n)!==JSON.stringify(mem)||err||!ready;mem=n;err='';ready=true;if(d&&me)render(1)}catch{if(!ready){clearTimeout(again);again=setTimeout(()=>store.sync(),4000)}else if(!err){err='Connexion perdue. Les votes affichés ne sont peut-être pas à jour.';if(me&&location.hash==='#vote')render(1)}}},
-  async cast(p,c){if(!DB.url){const s=this.load();return this.save({...s,votes:{...s.votes,[p]:c}})}
-    try{const m=mine();m[p]={c,r:mem.round};try{localStorage.setItem(KEY+'-moi',JSON.stringify(m))}catch{}mem=await rpc('voyage_choisir',{p_personne:p,p_choix:c,p_tour:mem.round});err=''}
-    catch(e){await this.sync();err=e.message==='vote_ferme'?'Le vote est déjà fermé.':e.message==='tour_change'?'Un nouveau tour vient de commencer. Refais ton choix.':'Ton vote n’est pas enregistré. Vérifie ta connexion et réessaie.'}},
-  async tour(o){if(!DB.url)return this.save({votes:{},round:(this.load().round||1)+1,opts:o});try{mem=await rpc('voyage_second_tour',{p_tour:mem.round});err=''}catch{err='Le tour suivant n’a pas pu démarrer. Réessaie.'}}
+ant:svg(sky('s7','#38b6d8','#fdf0c4')+`<circle cx="610" cy="120" r="50" fill="#fff8d6"/><path d="M0 268L120 250L214 92C224 82 236 84 244 96L330 236L384 150C392 142 402 144 408 152L488 268Z" fill="#2c7d58"/><path d="M232 88L244 96L330 236L346 268H262C270 200 258 140 232 88ZM400 146L408 152L488 268H424C430 220 420 180 400 146Z" fill="#1d5f45"/><path d="M0 264H800V500H0Z" fill="#1391b0"/><path d="M0 330C220 316 500 342 800 322V500H0Z" fill="#2cb9c0"/>`+ship(440,356,1.15)+`<path d="M250 372C380 360 520 362 690 374" stroke="#d6fbf4" stroke-width="6" fill="none"/><path d="M0 452C240 410 520 466 800 426V500H0Z" fill="#fbe0a6"/>`+palm(120,470,1.35,'#0f5743',30)+palm(720,470,1.1,'#15684e',-46))
 };
-let me=null,pick=null,filt='';
-try{me=localStorage.getItem(KEY+'-me')}catch{}
-if(!P.some(p=>p[0]===me))me=null;
-const setMe=v=>{me=v;pick=null;try{v?localStorage.setItem(KEY+'-me',v):localStorage.removeItem(KEY+'-me')}catch{}};
+let uid=0;const art=k=>{uid++;return ART[k].replace(/(id="|url\(#)(s\d|au)/g,`$1$2-${uid}`)}; // identifiants uniques à chaque dessin
+/* ---------- Données ---------- */
+const VP='https://voyage-en-martinique.net/blog/', AB='https://www.airbnb.com/rooms/';
+const Z={A:'19 février au 6 mars',B:'5 au 21 février',C:'12 au 28 février'};
+// Activités : [id, nom, mini, maxi, 'v' prix relevé | 'e' estimation, source, précision, cochée au départ, condition]
+const D=[
+{id:'laponie',art:'lap',n:'Laponie finlandaise',s:'Laponie',c:'#1b2a66',k:'#4a66c9',l:'Rovaniemi, sur le cercle polaire',v1:['Suzanne','Dorian','Val','Eva','Léo','Noa','Maman','Eva (la petite sœur)'],
+ dur:'8 jours',nu:7,why:'Sept nuits suffisent largement. Cinq nuits permettent de faire les grandes activités, et deux de plus donnent une vraie chance de voir des aurores. Au-delà, on tourne en rond et chaque jour coûte cher.',
+ vol:'Environ 4 h 10 en vol direct de Nice, le mardi et le samedi',
+ slots:[
+ {i:'l1',a:'2027-12-18',z:'2027-12-25',t:'Avant Noël',per:'dec',x:'Le village du Père Noël en pleine fête. Retour le 25 décembre.',vol:[550,950],mai:[600,1100]},
+ {i:'l2',a:'2027-12-21',z:'2027-12-28',t:'Noël sur place',per:'dec',x:'Le réveillon dans un chalet sous la neige. Période la plus chère.',vol:[550,950],mai:[650,1200]},
+ {i:'l3',a:'2027-12-25',z:'2028-01-01',t:'Nouvel an',per:'dec',x:'Réveillon de Noël à la maison, puis celui du Nouvel an dans le Grand Nord.',vol:[550,950],mai:[600,1100]},
+ {i:'l4',zo:'B',a:'2028-02-05',z:'2028-02-12',t:'Février, 1re semaine',per:'fev'},{i:'l5',zo:'B',a:'2028-02-12',z:'2028-02-19',t:'Février, 2e semaine',per:'fev'},
+ {i:'l6',zo:'C',a:'2028-02-12',z:'2028-02-19',t:'Février, 1re semaine',per:'fev'},{i:'l7',zo:'C',a:'2028-02-19',z:'2028-02-26',t:'Février, 2e semaine',per:'fev'},
+ {i:'l8',zo:'A',a:'2028-02-19',z:'2028-02-26',t:'Février, 1re semaine',per:'fev'},{i:'l9',zo:'A',a:'2028-02-26',z:'2028-03-04',t:'Fin février, début mars',per:'fev'}],
+ acts:[['hu','Chiens de traîneau',199,221,'v','https://snowtrailsafaris.com/tours/','Demi-journée avec guide, combinaison chaude fournie',1],
+ ['mo','Motoneige et ferme aux rennes',159,159,'v','https://snowtrailsafaris.com/tours/','4 heures en petit groupe, pause dans une cabane',1],
+ ['au','Chasse aux aurores avec guide',114,180,'v','https://suomiguide.fi/en/tutustu-suomeen/talvi-lappi-ja-revontulet/talviurheilu-vuori-maastohiihto-huskymatkat-luistelu-luonnonjaalla/lapland-activities-prices/','3 heures, on suit les éclaircies en minibus',1],
+ ['re','Balade en traîneau à rennes',50,60,'v','https://suomiguide.fi/en/tutustu-suomeen/talvi-lappi-ja-revontulet/talviurheilu-vuori-maastohiihto-huskymatkat-luistelu-luonnonjaalla/lapland-activities-prices/','800 m. 35 à 40 € par enfant, 60 € par adulte au moment des fêtes',1],
+ ['ko','Cascades gelées de Korouoma',71,71,'v','https://rovaniemi-fun-tours.com/en/','Randonnée d’une journée, à partir de 71 €',0],
+ ['a2','Deuxième chasse aux aurores',114,180,'v','https://hungrytravelfamily.com/blog/lapland/northern-lights-tour-prices-rovaniemi-2026-27-what-you-pay-what-you-get/','Pour doubler ses chances si la première soirée est couverte',0]],
+ prog:[['Arrivée','Vol direct, installation au chalet, premier sauna'],['Village du Père Noël','Entrée libre, passage du cercle polaire, balade en traîneau à rennes'],['Chiens de traîneau','Demi-journée en forêt, après-midi luge et jacuzzi'],['Journée calme','Musée Arktikum, marché, première chasse aux aurores le soir'],['Motoneige','Traversée de lacs gelés et visite d’une ferme aux rennes'],['Au choix','Cascades gelées de Korouoma, raquettes ou pêche sur glace'],['Fête des 50 ans','Dîner lapon au feu de bois, dernière veillée aux aurores'],['Retour','Dernières photos dans la neige, vol pour Nice']],
+ h:[['Santa’s Hideaway','5 chambres, 6 lits, 12 personnes','Sauna et jacuzzi, près du village du Père Noël',AB+'1000624090005212626'],['Maison vue sur lac','5 chambres, 6 lits, 10 personnes','Jacuzzi extérieur, salle de jeux, centre à 3,5 km',AB+'16304962']]},
+{id:'antilles',art:'ant',n:'Croisière aux Antilles',s:'Antilles',c:'#0a5a63',k:'#13959c',l:'Quelques jours en villa, puis une semaine en mer',v1:['Suzanne','Dorian','Léo','Noa','Maman','Patrick','Eva (la petite sœur)'],
+ dur:'13 jours',nu:11,why:'La croisière dure une semaine, c’est fixe. Quelques nuits en villa permettent de fêter les 50 ans tous ensemble. Et en arrivant au moins la veille du départ, on ne rate pas le bateau si l’avion a du retard. Deux semaines complètes ne sont pas nécessaires.',
+ vol:'12 à 16 h depuis Nice, avec une escale à Paris',
+ slots:[
+ {i:'c1',a:'2027-12-18',z:'2027-12-31',t:'Noël à bord',per:'dec',x:'Croisière du 19 au 26 décembre au départ de la Guadeloupe, puis villa sur l’île. Prix de ce départ à confirmer.',vol:[1100,1500],mai:[300,600],cr:[765,1100],ce:1,ro:'N2',gua:1,nt:5},
+ {i:'c2',a:'2027-12-21',z:'2028-01-02',t:'Nouvel an à bord',per:'dec',x:'Villa en Martinique, puis croisière du 25 décembre au 1er janvier. Le départ le plus cher de la saison.',vol:[1100,1500],mai:[300,600],cr:[1485,1538],ro:'S1'},
+ {i:'c3',zo:'B',a:'2028-02-08',z:'2028-02-20',t:'Vacances d’hiver',per:'fev',x:'Croisière du 12 au 19 février, vers les îles du Nord.',vol:[880,1150],mai:[250,500],cr:[935,988],ro:'N'},
+ {i:'c4',zo:'C',a:'2028-02-15',z:'2028-02-27',t:'Vacances d’hiver',per:'fev',x:'Croisière du 19 au 26 février, avec la Dominique, la Barbade et la Grenade.',vol:[880,1150],mai:[250,500],cr:[985,1038],ro:'S2'},
+ {i:'c5',zo:'A',a:'2028-02-22',z:'2028-03-05',t:'Vacances d’hiver',per:'fev',x:'Croisière du 26 février au 4 mars, vers les îles du Nord. Prix de ce départ à confirmer.',vol:[880,1150],mai:[250,500],cr:[765,985],ce:1,ro:'N2'}],
+ acts:[['ba','Cabine avec balcon',300,300,'e','https://www.cruise-circle.co.uk/sailings/msc-cruises/msc-world-asia/11-jan-28/14-nights','Supplément par rapport à la cabine intérieure, estimé d’après un départ de janvier 2028',1],
+ ['da','Journée catamaran et dauphins',90,110,'v',VP+'excursion-dauphin-martinique-prix-2026','En Martinique, repas souvent inclus',1,s=>!s.gua],
+ ['dg','Journée en bateau en Guadeloupe',90,110,'e','','Estimée d’après les prix en Martinique',1,s=>!!s.gua],
+ ['to','Nager avec les tortues à la Barbade',75,85,'v','https://viator.com/fr-FR/tours/Barbados/Catamaran-Cruises/d30-46499P1','Catamaran avec déjeuner, à partir de 85 $',1,s=>s.ro[0]==='S'],
+ ['es','Taxis et plages aux autres escales',100,160,'e','','4 escales, 25 à 40 € chacune',1,s=>s.ro[0]==='S'],
+ ['en','Taxis et plages aux escales',125,200,'e','','5 escales, 25 à 40 € chacune',1,s=>s.ro[0]==='N'],
+ ['fb','Fonds blancs et baignoire de Joséphine',75,85,'v',VP+'fonds-blancs-martinique-guide','Une journée en bateau avec déjeuner',0,s=>!s.gua],
+ ['bo','Forfait boissons à bord',378,378,'e','https://www.croisiland.com/fr/croisieres/msc-croisieres-9/navire-msc-seaside-238/detail-barbade-grenade-guadeloupe-sainte-lucie-martinique-saint-vincent-et-les-grenadines-228100.html','54 € par jour en 2024, à vérifier. Tous les adultes d’une cabine doivent souvent le prendre',0]],
+ h:[['Villa Colibri','5 chambres, 6 lits, 10 personnes','Sainte-Luce, piscine, plage à 300 m à pied','https://www.airbnb.fr/rooms/29100252'],['Villa Blanche du Diamant','5 chambres, 6 lits, 10 personnes','Le Diamant, piscine à débordement et vue mer','https://www.airbnb.fr/rooms/20688108'],['Villa Ti Paradis','5 chambres, 6 lits, 10 personnes','Les Trois-Îlets, piscine, vue sur la baie. Notée 4,29 sur 49 avis','https://www.airbnb.fr/rooms/28129025']]},
+{id:'bali',art:'bali',n:'Bali',s:'Bali',c:'#0c5c44',k:'#1c8a62',l:'Rizières, temples, volcan et plages',v1:['Dorian','Val','Noa','Maman','Patrick','Eva (la petite sœur)'],
+ dur:'16 jours',nu:13,why:'Le trajet prend presque une journée dans chaque sens et il y a 6 heures de décalage en été. Il faut donc 13 nuits sur place pour en profiter, quelle que soit la version choisie.',
+ vol:'19 à 25 h depuis Nice, avec une escale',
+ slots:[
+ {i:'b1',a:'2028-07-08',z:'2028-07-23',t:'Début juillet',per:'jul',x:'Saison sèche, 27 à 30 °C. Dès la fin de l’école.',vol:[1050,1400],mai:[350,700]},
+ {i:'b2',a:'2028-07-15',z:'2028-07-30',t:'Mi-juillet',per:'jul',x:'Saison sèche, 27 à 30 °C. Beaucoup de monde.',vol:[1050,1400],mai:[350,700]},
+ {i:'b3',a:'2028-07-22',z:'2028-08-06',t:'Fin juillet',per:'jul',x:'Saison sèche, 27 à 30 °C. Beaucoup de monde.',vol:[1050,1400],mai:[350,700]},
+ {i:'b4',a:'2028-08-05',z:'2028-08-20',t:'Début août',per:'aou',x:'Saison sèche, 27 à 30 °C. Beaucoup de monde.',vol:[1050,1400],mai:[350,700]},
+ {i:'b5',a:'2028-08-12',z:'2028-08-27',t:'Mi-août',per:'aou',x:'Saison sèche. Retour quelques jours avant la rentrée.',vol:[1050,1400],mai:[350,700]},
+ {i:'b6',zo:'B',a:'2028-04-08',z:'2028-04-23',t:'Vacances de printemps',per:'avr'},{i:'b7',zo:'C',a:'2028-04-15',z:'2028-04-30',t:'Vacances de printemps',per:'avr'},{i:'b8',zo:'A',a:'2028-04-22',z:'2028-05-07',t:'Vacances de printemps',per:'avr'}],
+ acts:[['ba','Lever de soleil sur le mont Batur',35,50,'v','https://www.ohana-agency.com/fr/blog/voyage-bali','Randonnée de nuit avec guide et petit-déjeuner',1],
+ ['np','Journée à Nusa Penida',50,75,'v','https://www.ohana-agency.com/fr/blog/voyage-bali','Bateau, falaises et baignade avec masque',1],
+ ['te','Temples et forêt des singes',23,30,'v','https://www.blog-trotteuses.com/budget-voyage-bali-tous-les-prix-pour-2027/','Tanah Lot, Ulun Danu, Besakih et Ubud',1],
+ ['ke','Danse du feu à Uluwatu',11,11,'v','https://www.blog-trotteuses.com/budget-voyage-bali-tous-les-prix-pour-2027/','Temple au coucher du soleil et spectacle kecak',1],
+ ['ra','Rafting sur la rivière Ayung',20,35,'v','https://www.partir.com/Bali/cout-de-la-vie.html','Une demi-journée dans la jungle',1],
+ ['cu','Cours de cuisine balinaise',30,40,'v','https://www.ohana-agency.com/fr/blog/voyage-bali','Avec visite du marché',0],
+ ['su','Cours de surf',15,25,'v','https://www.partir.com/Bali/cout-de-la-vie.html','Pour débutants',0],
+ ['gu','Marche dans les rizières avec un guide du village',8,13,'v','https://vivreabali.fr/voyage/rizieres','Deux heures à Sidemen',0],
+ ['mu','Les quatre cascades de Munduk',4,4,'v','https://lesparesseuxcurieux.fr/destinations/que-faire-munduk-bali/','Boucle de 5 km, entrées comprises',0],
+ ['sn','Masque et tuba',20,40,'v','https://www.partir.com/Bali/cout-de-la-vie.html','Prix relevé à Nusa Lembongan',0],
+ ['ma','Massage balinais, 1 heure',8,15,'v','https://www.ohana-agency.com/fr/blog/voyage-bali','À ce prix, on peut en faire plusieurs',1]],
+ prog:[['Départ de Nice','Vol de nuit avec une escale'],['Arrivée à Ubud','Transfert à la villa, piscine et repos'],['Ubud','Forêt des singes, marché, rizières de Tegallalang'],['Eau et jungle','Rafting sur l’Ayung, cascade l’après-midi'],['Temples du centre','Ulun Danu sur son lac, rizières de Jatiluwih'],['Mont Batur','Lever de soleil sur le volcan, sources chaudes'],['Journée calme','Massage, cours de cuisine ou piscine'],['L’est de l’île','Temple de Besakih et villages'],['Vers la mer','Installation à la deuxième villa, première plage'],['Tanah Lot','Surf ou plage, temple au coucher du soleil'],['Nusa Penida','Journée en bateau : falaises et baignade'],['Journée libre','Plage, boutiques et cafés à Canggu'],['Fête des 50 ans','Chef à la villa, dîner au bord de la piscine'],['Uluwatu','Plages du sud, danse du feu au coucher du soleil'],['Départ','Dernière baignade, vol de nuit'],['Retour à Nice','Arrivée dans la journée']],
+ h:[['Villa Seraya, Ubud','5 chambres, 6 lits, 10 personnes','Piscine avec jacuzzi, vue sur la jungle. Notée 4,76',AB+'1312662892726746710'],['Rumah Gemuruh, Ubud','5 chambres, 5 lits, 10 personnes','Grande piscine, salle de cinéma. Notée 5 sur 10 avis',AB+'1735886097774323747'],['Villa familiale, Canggu','5 chambres, 6 lits, 10 personnes','Piscine, petit-déjeuner, plage à 10 min en voiture','https://www.airbnb.co.in/rooms/1221226168492291167']]}];
+for(const d of D)for(const s of d.slots)if(!s.vol)Object.assign(s,d.id==='laponie'?{x:'Plus de lumière, ciel plus dégagé et vols moins chers qu’à Noël.',vol:[400,650],mai:[400,750]}:{x:'Fin de la saison des pluies : quelques averses, mais moins de monde et des prix plus doux.',vol:[900,1150],mai:[280,550]});
+const RO={N:[['Pointe-à-Pitre, Guadeloupe','Plages de Sainte-Anne ou forêt de Basse-Terre'],['Roseau, Dominique','Cascades et sources chaudes'],['Philipsburg, Saint-Martin','Plages et boutiques'],['Saint John’s, Antigua','L’île aux 365 plages'],['Basseterre, Saint-Kitts','Petit train et forteresse']],
+N2:[['Pointe-à-Pitre, Guadeloupe','Plages de Sainte-Anne ou forêt de Basse-Terre'],['Une journée en mer','Piscines, toboggans, spa et spectacles'],['Philipsburg, Saint-Martin','Plages et boutiques'],['Saint John’s, Antigua','L’île aux 365 plages'],['Basseterre, Saint-Kitts','Petit train et forteresse'],['Roseau, Dominique','Cascades et sources chaudes']],
+S1:[['Pointe-à-Pitre, Guadeloupe','Plages de Sainte-Anne ou forêt de Basse-Terre'],['Kingstown, Saint-Vincent','Les Grenadines en bateau'],['Bridgetown, Barbade','Nager avec les tortues'],['Castries, Sainte-Lucie','Les Pitons et leurs plages'],['Saint-Georges, Grenade','Plage de Grand Anse et épices']],
+S2:[['Pointe-à-Pitre, Guadeloupe','Plages de Sainte-Anne ou forêt de Basse-Terre'],['Roseau, Dominique','Cascades et sources chaudes'],['Bridgetown, Barbade','Nager avec les tortues'],['Kingstown, Saint-Vincent','Les Grenadines en bateau'],['Une journée en mer','Piscines, toboggans, spa et spectacles'],['Saint-Georges, Grenade','Plage de Grand Anse et épices']]};
+const croisiere=s=>{const R=s.gua?RO.N2.slice(1).concat([['Fort-de-France, Martinique','Balade en ville ou plage des Trois-Îlets']]):RO[s.ro],mer=R.some(x=>x[0]==='Une journée en mer');return[['Embarquement',s.gua?'À Pointe-à-Pitre, première soirée à bord':'À Fort-de-France, départ à 23 h'],...R,...(mer?[]:[['Une journée en mer','Piscines, toboggans, spa et spectacles. Elle peut tomber un autre jour de la semaine']])]};
+const progA=s=>s.gua?[['Arrivée en Guadeloupe','Vol avec escale à Paris, une nuit près du port'],...croisiere(s),['Débarquement','Installation à la villa'],['Fête des 50 ans','Chef à la villa ou restaurant de plage'],['Journée en mer','Sortie en bateau, îlet du Gosier'],['Nature','Chutes du Carbet ou réserve Cousteau'],['Dernier jour','Plage le matin, vol de nuit'],['Retour à Nice','Arrivée dans la journée']]:[['Arrivée en Martinique','Vol avec escale à Paris, installation à la villa'],['Plages du sud','Les Salines et Le Diamant'],['Journée en mer','Catamaran et dauphins'],s.i==='c2'?['Réveillon et 50 ans','Chef à la villa, piscine et ti-punch']:['Fête des 50 ans','Chef à la villa, piscine et ti-punch'],...croisiere(s),['Débarquement','Arrivée vers 7 h, journée de plage, vol de nuit'],['Retour à Nice','Arrivée dans la journée']];
+const P=[['patrick','Patrick'],['maman','Maman'],['suzanne','Suzanne'],['dorian','Dorian'],['val','Val'],['eva','Eva'],['leo','Léo'],['noah','Noa'],['eva2','Eva','la petite sœur']], N=P.length;
+// Les trois façons de vivre Bali. acts : activités proposées, * = cochée au départ
+const ST=[
+{k:'lu',v:'s1',n:'Luxe',t:'L’hôtel tout compris',x:'Un grand hôtel les pieds dans l’eau à Nusa Dua. Chambres, repas, boissons, piscines et plage : on ne s’occupe de rien.',p:'Repos total, idéal pour fêter les 50 ans',m:'On voit moins le vrai Bali, sauf en excursion',acts:'np* te* ke* ma* ba ra cu su',
+ prog:[['Départ de Nice','Vol de nuit avec une escale'],['Arrivée à Nusa Dua','Installation à l’hôtel, première baignade'],['Plage et piscine','On récupère du décalage horaire'],['Uluwatu','Plages du sud, danse du feu au coucher du soleil'],['Journée à l’hôtel','Sports nautiques, tennis ou sieste'],['Ubud','Forêt des singes, marché et rizières avec chauffeur'],['Spa','Massage balinais, piscine'],['Nusa Penida','Journée en bateau : falaises et baignade'],['Plage','Journée libre'],['Temples du centre','Ulun Danu sur son lac'],['Journée à l’hôtel','Plongée, yoga ou rien du tout'],['Tanah Lot','Temple au coucher du soleil'],['Fête des 50 ans','Dîner privé sur la plage'],['Dernière journée libre','Boutiques et piscine'],['Départ','Dernière baignade, vol de nuit'],['Retour à Nice','Arrivée dans la journée']],
+ h:[['Club Med Bali','Nusa Dua, bord de plage','Tout compris avec sports et animations. 556 € la nuit en moyenne en août','https://www.kayak.fr/South-Kuta-Hotels-Club-Med-Bali.622183.ksp'],['Paradisus by Meliá Bali','Nusa Dua, 5 étoiles','Tout compris. Vol et 5 nuits à partir de 2 065 € par personne','https://www.promovacances.com/vacances/vacances-et-sejours/voyage-tout-inclus-bali/theme,7/pays,20/ville,/'],['Grand Mirage Resort','Nusa Dua, plage privée','Tout compris, bien pour les familles, avec spa et plusieurs restaurants','https://www.travelmyth.fr/bali/hotels/tout_compris']]},
+{k:'mo',v:'s2',n:'Villas',t:'L’équilibre',x:'Deux grandes maisons rien que pour nous : une dans la jungle à Ubud, une près de la mer. Piscine privée, visites avec chauffeur.',p:'Tous ensemble, au calme et libres',m:'Il faut organiser les repas et les trajets',acts:'ba* np* te* ke* ra* cu su ma*'},
+{k:'na',v:'s3',n:'Immersion',t:'Le vrai Bali',x:'Des petites maisons d’hôtes chez l’habitant, dans les villages de Sidemen, Amed et Munduk. Rizières, cascades et repas locaux.',p:'Des rencontres et des coins peu touristiques',m:'Confort simple, plus de route et quatre logements',acts:'gu* mu* ba* sn* cu* ma ra',
+ prog:[['Départ de Nice','Vol de nuit avec une escale'],['Arrivée à Ubud','Première nuit chez l’habitant'],['Ubud','Marché du matin et temples de quartier'],['Vers Sidemen','Vallée de rizières au pied du mont Agung'],['Rizières de Sidemen','Marche avec un guide du village'],['Artisans et cascade','Atelier de tissage, cascade de Tukad Cepung'],['Vers Amed','Village de pêcheurs, plage de sable noir'],['Fonds marins','Masque et tuba au bord de l’eau'],['Mont Batur','Lever de soleil sur le volcan, puis route vers les montagnes'],['Munduk','La boucle des quatre cascades'],['Les lacs jumeaux','Forêt, pirogue et vue sur les volcans'],['Chez l’habitant','Cours de cuisine et repas avec la famille'],['Fête des 50 ans','Grand repas balinais dans le village'],['Rizières de Jatiluwih','Balade, puis dernière nuit vers le sud'],['Départ','Dernière baignade, vol de nuit'],['Retour à Nice','Arrivée dans la journée']],
+ h:[['Embang Homestay','Sidemen, chez l’habitant','Au milieu des rizières, petit-déjeuner compris. 29 à 34 € la chambre','https://www.tripadvisor.fr/Hotel_Review-g608495-d8828474-Reviews-or5-Embang_Homestay-Sidemen_Karangasem_Bali.html'],['Abian Ayu Villa','Sidemen, petite adresse','Notée 9,2 sur 10. À partir de 53 € la chambre pour deux','https://www.booking.com/homestay/city/id/sidemen.fr.html'],['Adresses à Amed et Munduk','Sélection d’un blog spécialisé','Chambres dès 22 à 37 €, petit-déjeuner compris','https://bonjourbali.fr/dormir/']]}];
+// Lignes du budget par personne : [nom, détail, mini, maxi, 'v'|'e', source]
+const lignes=(d,s,k='mo')=>{const lu=d.id==='bali'&&k==='lu',na=d.id==='bali'&&k==='na';const pp=x=>x.map(v=>v/N), nm=d.id==='antilles'?(s.nt||4):d.nu, m=pp(s.mai.map(v=>v*nm)), L=[];
+ const vs={laponie:['https://www.nice.aeroport.fr/finlande/vol-nice-rovaniemi','Vol direct à partir de 498 € cet hiver, plus cher pendant les vacances'],antilles:['https://www.liligo.fr/vols/itineraires/nice/fort-de-france',s.per==='dec'?'Moyenne relevée en décembre : 1 388 €':'Moyenne relevée en février : 979 €'],bali:['https://www.kayak.fr/vols/Nice-Cote-d-Azur-NCE/Bali-IDBA','Prix habituels sur un an : 980 à 1 314 €']}[d.id];
+ L.push(['Vol aller-retour depuis Nice',vs[1],...s.vol,'e',vs[0]]);
+ if(d.id==='antilles'){L.push(['Croisière, 7 nuits','Cabine intérieure, repas compris'+(s.ce?'. Prix estimé d’après les autres départs':''),...s.cr,s.ce?'e':'v','https://www.croisieres.fr/b-13011-msc-world-asia']);L.push(['Frais de service à bord','12 € par adulte et par nuit',84,84,'v','https://www.promocroisiere.com/croisiere/martinique-guadeloupe-ste-lucie-barbade-grenadines-grenade-3325978.html'])}
+ if(lu)L.push(['Hôtel tout compris, 13 nuits','240 à 560 € la nuit pour deux, repas et boissons compris',1560,3640,'e','https://www.kayak.fr/South-Kuta-Hotels-Club-Med-Bali.622183.ksp']);else if(na)L.push(['Maisons d’hôtes, 13 nuits','20 à 45 € la nuit pour deux, petit-déjeuner compris',130,290,'v','https://www.voyageindonesie.com/guide-indonesie/destination/sidemen']);
+ else L.push([d.id==='antilles'?'Logement à terre, '+nm+' nuits':'Maison, '+nm+' nuits',`${s.mai.map(v=>v.toLocaleString('fr-FR')).join(' à ')} € la nuit pour ${N}, à vérifier sur Airbnb`,...m,'e','']);
+ if(d.id==='laponie'){L.push(['Deux véhicules, essence','Pneus neige inclus en Finlande',100,150,'e','']);L.push(['Repas','40 à 55 € par jour en cuisinant souvent à la maison',280,385,'e',''])}
+ if(d.id==='antilles'){L.push(['Voitures et transferts','Deux véhicules pendant le séjour à terre',50,80,'e','']);L.push(['Repas à terre','35 à 50 € par jour pendant 5 jours',175,250,'e',''])}
+ if(d.id==='bali'){const j=lu?5:na?12:9;L.push(['Chauffeurs',`Deux voitures pendant ${j} jours, 30 à 40 € chacune par jour`,j*60/N,j*80/N,'v','https://www.blog-trotteuses.com/budget-voyage-bali-tous-les-prix-pour-2027/']);if(!lu)L.push(na?['Repas','Déjeuner et dîner dans des petits restaurants locaux, 12 à 20 € par jour',170,280,'e','https://www.partir.com/Bali/cout-de-la-vie.html']:['Repas','20 à 30 € par jour',280,420,'v','https://www.partir.com/Bali/cout-de-la-vie.html']);L.push(['Visa et taxe touristique','Environ 25 € et 7,50 €',33,40,'v','https://www.blog-trotteuses.com/budget-voyage-bali-tous-les-prix-pour-2027/'])}
+ return L};
+// Rovaniemi : nuits par mois à la fois dégagées et assez actives (indice Kp 3 ou plus), et nombre de jours du mois
+const AUR=[['Décembre',2.21,31,'81 %','2 h 40','-6 à -12 °C'],['Janvier',2.79,31,'78 %','4 h 20','-8 à -14 °C'],['Février',2.77,29,'76 %','8 h','-7 à -13 °C'],['Mars',3.18,31,'69 %','12 h','-2 à -9 °C']];
+/* ---------- Réglages ---------- */
+const DB={url:'https://srbfrwoptmjlhrvbjvfc.supabase.co',key:'sb_publishable_BXVYVBObjQC_Td9mWeyfag_1saBaWrh'}; // clé publique, faite pour être visible
+const ZONE='B'; // zone scolaire de la petite sœur (Nice)
+const PAY=['suzanne','dorian','val','eva','leo'], PAR=['patrick','maman'], QUI=[...PAY,...PAR]; // les parents paient le reste, Noa et la petite sœur sont mineurs
+const KEY='voyage50-dates', ME='voyage50-v1-me';
+const R1=[['Laponie finlandaise',8,'#4a66c9'],['Croisière aux Antilles',7,'#13959c'],['Bali',6,'#1c8a62'],['Costa Rica',2],['Afrique du Sud',2],['Tanzanie et Zanzibar',2],['République dominicaine',1],['Croisière en Grèce et Turquie',0]];
+const $=id=>document.getElementById(id), V=$('view'), by=id=>D.find(d=>d.id===id), full=p=>p[1]+(p[2]?` (${p[2]})`:'');
+const eur=n=>n.toLocaleString('fr-FR')+' €', r10=n=>Math.round(n/10)*10, r50=n=>Math.round(n/50)*50;
+const fr=(a,b)=>a===b?eur(a):`${a.toLocaleString('fr-FR')} à ${eur(b)}`;
+const day=(iso,n=0)=>{const d=new Date(iso+'T12:00Z');d.setUTCDate(d.getUTCDate()+n);return d};
+const fd=(d,o)=>d.toLocaleDateString('fr-FR',{timeZone:'UTC',...o}).replace(/^1 /,'1er ');
+const plage=s=>{const a=day(s.a),z=day(s.z),m=a.getUTCMonth()===z.getUTCMonth(),y=a.getUTCFullYear()===z.getUTCFullYear();return fd(a,m?{day:'numeric'}:y?{day:'numeric',month:'long'}:{day:'numeric',month:'long',year:'numeric'}).replace(/^1$/,'1er')+' au '+fd(z,{day:'numeric',month:'long',year:'numeric'})};
+const jours=s=>(day(s.z)-day(s.a))/864e5+1;
+const slots=d=>d.slots.filter(s=>!s.zo||s.zo===ZONE).sort((a,b)=>a.a<b.a?-1:1);
 
-/* ---------- Vues ---------- */
-const $=id=>document.getElementById(id), V=$('view');
-const tags=d=>d.s.map(s=>`<span class="tag ${s}">${s==='ete'?'Été 2028':'Hiver 2027-2028'}</span>`).join('');
-const pos=(x,lo,hi)=>`left:${(x[0]-lo)/(hi-lo)*100}%;width:${(x[1]-x[0])/(hi-lo)*100}%`;
+/* ---------- Réponses sur les dates ---------- */
+let mem={},ma={},err='',ready=!DB.url,busy=0;
+const rpc=async(f,b={})=>{const r=await fetch(`${DB.url}/rest/v1/rpc/${f}`,{method:'POST',headers:{apikey:DB.key,'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw Error(j.message||'erreur');return j};
+/* ---------- Budget de chacun : lisible seulement avec le lien privé de Dorian ---------- */
+let rb=[],EX={suzanne:[800,1000],dorian:[1000,1500],val:[500,800],eva:[1200,1800],patrick:[2000,2800],maman:[1800,2500]},prive=null;
+const jeton=p=>{const k=KEY+'-jeton-'+p;let j;try{j=localStorage.getItem(k)}catch{}if(!j){j=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem(k,j)}catch{}}return j};
+const part={
+  async statut(){if(!DB.url){try{rb=JSON.parse(localStorage.getItem(KEY+'-rb'))||[]}catch{}return}try{rb=await rpc('voyage_budget_statut')}catch{}},
+  async envoyer(a,b){if(!DB.url){rb=[...new Set([...rb,me])];try{localStorage.setItem(KEY+'-rb',JSON.stringify(rb))}catch{}return}rb=await rpc('voyage_budget_envoyer',{p_personne:me,p_jeton:jeton(me),p_ideal:a,p_maxi:b})},
+  async lire(c){return DB.url?rpc('voyage_budget_lire',{p_cle:c}):EX}
+};
+const doit=()=>QUI.includes(me)&&!rb.includes(me);
+const store={
+  load(){if(!DB.url)try{mem=JSON.parse(localStorage.getItem(KEY))||{};ma=JSON.parse(localStorage.getItem(KEY+'-acts'))||{}}catch{}},
+  async sync(){if(!DB.url||busy)return;try{const[n,h]=await Promise.all([rpc('voyage_dates_lire'),rpc('voyage_activites_lire')]);if(busy)return;const c=JSON.stringify([n,h])!==JSON.stringify([mem,ma])||err||!ready;mem=n;ma=h;err='';ready=true;if(c&&page()!=='budget')frais()}catch{if(!ready)setTimeout(()=>store.sync(),4000);else if(!err){err='Connexion perdue. Les réponses affichées ne sont peut-être pas à jour.';if(page()==='dates')render(1)}}},
+  async acts(v,L){const old=ma[me]?.[v];ma={...ma,[me]:{...ma[me],[v]:L}};
+    if(!DB.url){try{localStorage.setItem(KEY+'-acts',JSON.stringify(ma))}catch{}return}
+    busy++;try{const n=await rpc('voyage_activites_choisir',{p_personne:me,p_voyage:v,p_choix:L});if(busy<2)ma=n;err=''}catch{if(old)ma[me][v]=old;else delete ma[me][v];err='Tes activités ne sont pas enregistrées. Vérifie ta connexion et réessaie.'}busy--},
+  async set(s,v){const old=mem[me]?.[s];mem={...mem,[me]:{...mem[me],[s]:v}};if(!v)delete mem[me][s];
+    if(!DB.url){try{localStorage.setItem(KEY,JSON.stringify(mem))}catch{}return}
+    busy++;try{const n=await rpc('voyage_dates_choisir',{p_personne:me,p_creneau:s,p_avis:v||''});if(busy<2)mem=n;err=''}catch{if(old)mem[me][s]=old;else delete mem[me][s];err='Ta réponse n’est pas enregistrée. Vérifie ta connexion et réessaie.'}busy--}
+};
+let me=null;try{me=localStorage.getItem(ME)}catch{}if(!P.some(p=>p[0]===me))me=null;
+const setMe=v=>{me=v;try{v?localStorage.setItem(ME,v):localStorage.removeItem(ME)}catch{}};
 
-const voix=(s,id)=>P.filter(p=>Array.isArray(s.votes[p[0]])&&s.votes[p[0]].includes(id));
-const badge=(s,id)=>{if(!ready)return'<div class="vx muted">Chargement des votes…</div>';if(!opts(s).includes(id))return'<div class="vx muted">Pas en finale</div>';const v=voix(s,id);return`<div class="vx ${v.length?'on':'muted'}"><b>${v.length||'Aucune'} voix</b>${v.length?`<span>${v.map(full).join(', ')}</span>`:''}</div>`};
-function compare(){
-  const st=store.load(),nb=P.filter(p=>st.votes[p[0]]).length;
-  const L=D.filter(d=>!filt||d.s.includes(filt));
-  V.innerHTML=`<div class="wrap"><div class="intro"><h1>Huit voyages à découvrir</h1><p>Regarde la saison et le budget, puis ouvre une destination pour voir le vol et les maisons. Budgets par personne pour deux semaines, tout compris : vol, maison, repas et activités.</p>${ready?`<p><b>${st.round>1?'Finale':'Premier tour'} : ${nb} sur ${P.length} ont voté.</b></p>`:''}
-  <div class="filter">${[['','Toutes'],['hiver','Hiver 2027-2028'],['ete','Été 2028']].map(f=>`<button data-f="${f[0]}" aria-pressed="${filt===f[0]}">${f[1]}</button>`).join('')}</div></div>
-  ${L.map(d=>`<a class="cmp" href="#${d.id}"><div class="pic">${art(d.art)}</div><div><h3>${d.n}</h3>${tags(d)}${badge(st,d.id)}</div><div><span class="eur">${eur(d.tot[0])} à ${eur(d.tot[1])}</span><div class="rng"><i style="--k:${d.k};${pos(d.tot,2000,5500)}"></i></div><small>Vol : ${d.f}${d.fd.startsWith('une')?',':''} ${d.fd}</small></div></a>`).join('')}
-  <p class="muted">Les barres vont de 2 000 à 5 500 €. Les budgets sont des estimations : seuls les vols s’appuient sur des prix moyens constatés en 2026.</p></div>`;
+/* ---------- Budget ---------- */
+const ui={slot:{},n:7,st:'mo',ch:null};
+const sty=d=>d.id==='bali'?ui.st:'mo', S3=k=>ST.find(x=>x.k===k), idc=a=>({en:'es',dg:'da'})[a[0]]||a[0], voy=(d,k)=>d.id==='bali'?'bali-'+k:d.id, pre=(d,k,a)=>d.id==='bali'?S3(k).acts.includes(a[0]+'*'):!!a[7];
+const cur=d=>{const S=slots(d);return S.find(s=>s.i===ui.slot[d.id])||S[0]};
+const acts=(d,s,k)=>d.acts.filter(a=>(!a[8]||a[8](s))&&(d.id!=='bali'||S3(k).acts.split(' ').some(x=>x.slice(0,2)===a[0]))), on=(d,k,a)=>{const c=ma[me]?.[voy(d,k)];return c?c.includes(idc(a)):pre(d,k,a)};
+// Coche ou décoche : on enregistre toute la sélection du voyage, y compris les cases déjà cochées au départ
+const cocher=(d,k,x)=>{const V=acts(d,cur(d),k),vus=V.map(idc),L=new Set((ma[me]?.[voy(d,k)]||[]).filter(i=>!vus.includes(i)));for(const a of V){const o=on(d,k,a);if(idc(a)===x?!o:o)L.add(idc(a))}return store.acts(voy(d,k),[...L])};
+const coche=(M,v,i)=>P.filter(p=>M[p[0]]?.[v]?.includes(i));
+const somme=(d,s,def,k=sty(d))=>{const L=lignes(d,s,k),A=acts(d,s,k).filter(a=>def?pre(d,k,a):on(d,k,a)),t=[2,3].map(i=>r10(L.reduce((n,l)=>n+l[i],0)+A.reduce((n,a)=>n+a[i],0)));return{L,A,t}};
+const fourch=(d,k='mo')=>{const T=slots(d).map(s=>somme(d,s,1,k).t);return[r50(Math.min(...T.map(t=>t[0]))),r50(Math.max(...T.map(t=>t[1])))]};
+const st=x=>`<span class="st ${x}">${x==='v'?'Prix relevé':'Estimation'}</span>`, lien=u=>u?` <a class="src" href="${u}" target="_blank" rel="noopener">Source</a>`:'';
+
+/* ---------- Pages ---------- */
+function accueil(){
+  V.innerHTML=`<div class="wrap"><div class="intro"><h1>Plus que trois voyages</h1><p>Chaque voyage a maintenant sa bonne durée, son programme et un budget détaillé. Les dates tombent toutes pendant les vacances scolaires.</p></div>
+  ${doit()?'<div class="cta" style="margin:0 0 24px"><h2>Il te reste deux petites questions</h2><a class="btn go" href="#budget">Répondre</a></div>':''}<div class="trio">${D.map(d=>{const b=fourch(d);return`<a class="tr" style="--cc:${d.c}" href="#${d.id}"><div class="pic">${art(d.art)}${ready?`<span class="past ${pour(mem,d).length?'on':''}">${pour(mem,d).length} voix</span>`:''}</div><div><h2>${d.n}</h2><dl><div><dt>Durée conseillée</dt><dd class="eur">${d.dur}</dd></div><div><dt>Budget par personne, tout compris</dt><dd class="eur">${fr(...b)}</dd>${d.id==='bali'?`<dd style="font-weight:400">Version Villas. Immersion : dès ${eur(fourch(d,'na')[0])}. Luxe : jusqu’à ${eur(fourch(d,'lu')[1])}.</dd>`:''}</div><div><dt>Trajet</dt><dd>${d.vol}</dd></div></dl><span class="btn">Voir le voyage</span></div></a>`}).join('')}</div>
+  <div class="cta"><h2>À toi de jouer</h2><div class="duo"><a class="btn go" href="#vote">Voter</a><a class="btn" href="#dates">Indiquer mes dates</a></div></div>
+  <section class="sec"><h2>Les résultats du premier tour</h2><div style="max-width:760px">${R1.map(r=>`<div class="res"><span>${r[2]?`<b>${r[0]}</b>`:r[0]}</span><b>${r[1]} voix</b><div class="rng"><i style="width:${r[1]/N*100}%;--k:${r[2]||'#8b9aa0'}"></i></div></div>`).join('')}</div><p class="muted">Les ${N} ont voté. Chacun pouvait choisir plusieurs voyages.</p></section></div>`;
 }
-function cruise(c){return `<section class="sec"><h2>Le bateau : ${c.ship}</h2><p><b>${c.by}, ${c.nn}.</b> ${c.about}</p><div class="facts">${c.facts.map(f=>`<div><span class="eur">${f[0]}</span>${f[1]}</div>`).join('')}</div><p>${c.fun}</p></section>
-  <section class="sec"><h2>L’itinéraire jour par jour</h2><ol class="route">${c.it.map(x=>`<li class="${x[2]?'':'mer'}"><span class="muted">${x[0]}</span><b>${x[1]}</b><span class="hr">${x[2]}</span><span class="do">${x[3]}</span></li>`).join('')}</ol><p class="muted">${c.itn}</p></section>
-  ${c.dates?`<section class="sec"><h2>Les départs possibles</h2><div class="deps">${c.dates.map(x=>`<div class="pr"><span><b>${x[0]}</b><br><small class="muted">${x[1]}</small></span><b>${x[2]}</b></div>`).join('')}</div><p class="muted">${c.dn}</p></section>`:''}
-  <section class="sec"><h2>Les cabines et ce qui est compris</h2><div class="cru"><div>${c.pr.map(x=>`<div class="pr"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}<p class="muted">Par personne, à deux par cabine, sans l’avion. Il faut 4 ou 5 cabines pour 9.</p><a class="btn" href="${c.url}" target="_blank" rel="noopener">Voir la croisière</a></div><div><h3>Compris</h3><ul>${c.inc.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>En plus</h3><ul>${c.exc.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></section>`}
-function dest(d){
-  const lab=d.labs||['Vol aller-retour','Part de la maison','Repas','Activités et transports'],mx=Math.max(...d.p.map(x=>x[1]));
-  const st=store.load(),cl=closed(st),can=!cl&&opts(st).includes(d.id),multi=st.round<2,mine=picks(st).includes(d.id);
-  const slot=i=>d.sl?d.sl.includes(i):(d.s.includes('hiver')&&(i<3||i===11))||(d.s.includes('ete')&&(i===6||i===7));
+function aurores(s){
+  const m=+s.a.slice(5,7),z=+s.z.slice(5,7),lit=i=>[12,1,2,3][i]===m||([12,1,2,3][i]===z&&+s.z.slice(8)>3), ch=a=>Math.round((1-(1-a[1]/a[2])**ui.n)*20)*5;
+  return`<section id="s-aur" class="aur"><div class="wrap"><h2>Nos chances de voir une aurore boréale</h2><p>Il faut deux choses la même nuit : un ciel dégagé et assez d’activité solaire. Voici la chance d’avoir au moins une bonne nuit pendant le séjour.</p>
+  <div class="nts" role="group" aria-label="Nombre de nuits">${[4,7,10].map(n=>`<button data-n="${n}" aria-pressed="${ui.n===n}">${n} nuits</button>`).join('')}</div>
+  <div class="am">${AUR.map((a,i)=>`<div class="${lit(i)?'on':''}"><div class="col"><span class="eur">${ch(a)} %</span><i style="height:${ch(a)}%"></i></div><b>${a[0]}</b><small>${a[3]} de nuages<br>${a[4]} de jour<br>${a[5]}</small></div>`).join('')}</div>
+  <p><b>En vert, la période choisie plus haut.</b> Février est un peu meilleur que décembre et il y fait jour trois fois plus longtemps. Partir en chasse avec un guide, qui roule vers les éclaircies, augmente encore les chances. Rien n’est jamais garanti.</p>
+  <p class="muted">Calcul prudent d’après les nuits à la fois actives et dégagées d’une année moyenne à Rovaniemi (<a class="src" href="https://auroraforecast.me/fr/best-time/rovaniemi" target="_blank" rel="noopener">activité solaire 1996-2026, nuages 2001-2020</a>), arrondi à 5 %. Il suppose que chaque nuit est indépendante. Le blog <a class="src" href="https://bonhorizon.com" target="_blank" rel="noopener">Bonhorizon</a> est plus optimiste pour toute la Laponie finlandaise : 50 à 60 % en quatre nuits en décembre-janvier, 70 à 80 % en février-mars. Températures et durée du jour : <a class="src" href="https://weatherspark.com/y/92829/Average-Weather-in-Rovaniemi-Finland-Year-Round" target="_blank" rel="noopener">WeatherSpark</a>.</p></div></section>`}
+const bateau=()=>`<section id="s-bat" class="sec"><h2>Le bateau : MSC World Asia</h2><p>Un paquebot géant tout neuf, mis en service en décembre 2026, avec un toboggan de 81 m, une balançoire au-dessus de la mer, un spa et des spectacles. Les repas au restaurant principal et au buffet sont compris. À ${N}, il faut 4 ou 5 cabines.</p><div class="facts">${[['333 m','de long, 22 ponts'],['6 758','passagers au maximum'],['7','piscines et 13 bains à remous'],['Plus de 40','restaurants, bars et salons']].map(f=>`<div><span class="eur">${f[0]}</span>${f[1]}</div>`).join('')}</div></section>`;
+function voyage(d){
+  const S=slots(d),s=cur(d),k=sty(d),bl=d.id==='bali',{L,A,t}=somme(d,s),pr=(bl&&S3(k).prog)||d.prog||progA(s),H=(bl&&S3(k).h)||d.h;
   V.innerHTML=`<div class="hero">${art(d.art)}</div><div class="name"><div class="wrap"><h1>${d.n}</h1><p>${d.l}</p></div></div>
-  <div class="key"><div class="sea ${d.s.length>1?'both':d.s[0]}" style="color:#14252c"><b>Quand partir</b><strong>${d.q}</strong>${d.w}</div><div><b>Budget par personne</b><strong>${eur(d.tot[0])} à ${eur(d.tot[1])}</strong>Pour ${P.length} : ${eur(d.tot[0]*P.length)} à ${eur(d.tot[1]*P.length)}, estimation pour deux semaines</div></div>
+  <div class="key"><div class="${d.id==='bali'?'ete':'hiv'}"><b>Durée conseillée</b><strong>${d.dur}</strong>${d.vol}</div><div><b>Budget par personne</b><strong id="kb">${fr(...t)}</strong>Du ${plage(s)}${bl?`, version ${S3(k).n}`:', tout compris'}</div></div>
   <div class="wrap" style="--k:${d.k}">
-  <section class="sec"><h2>La bonne saison</h2><div class="mois">${d.m.map((v,i)=>`<div class="m${v}" title="${MO[i]} : ${ST[v]}" aria-label="${MO[i]} : ${ST[v]}">${MO[i][0]}</div>`).join('')}${d.m.map((v,i)=>`<span class="${slot(i)?'on':''}"></span>`).join('')}</div>
-  <div class="leg"><span><i class="m2"></i>Idéal</span><span><i class="m1"></i>Possible</span><span><i class="m0"></i>À éviter</span><span><i class="on"></i>Nos dates possibles</span></div></section>
-  ${d.cr?cruise(d.cr):''}
-  <div class="two"><section class="sec" style="align-content:start"><h2>Le vol</h2><div><span class="eur">${d.f}</span><p>${d.fd}</p></div><div class="fly">${d.fp.map(f=>`<span class="eur">${f[1]}</span><span>${f[0]}</span>`).join('')}</div><p class="muted">Prix moyen aller-retour depuis Paris, par personne. <a href="${d.src}" target="_blank" rel="noopener" style="color:inherit">Voir la source</a></p></section>
-  <section class="sec" style="align-content:start"><h2>Où va l’argent</h2><div class="cost">${d.p.map((x,i)=>`<span>${lab[i]}</span><b>${eur(Math.round(x[0]/10)*10)} à ${eur(Math.round(x[1]/10)*10)}</b><div class="rng"><i style="${pos(x,0,mx)}"></i></div>`).join('')}</div></section></div>
-  <div class="two"><section class="sec" style="align-content:start"><h2>Ce qu’on y ferait</h2><ul>${d.plus.map(t=>`<li>${t}</li>`).join('')}</ul></section><section class="sec" style="align-content:start"><h2>À savoir avant de voter</h2><ul>${d.moins.map(t=>`<li>${t}</li>`).join('')}</ul></section></div>
-  <section class="sec"><h2>${d.cr?'Et pour les nuits à terre':`Des maisons pour ${P.length}`}</h2><div class="homes">${d.h.map(h=>`<div class="home"><h3>${h[0]}</h3><b>${h[1]}</b><span>${h[2]}</span><span class="muted">${h[3]}</span><a class="btn" href="${h[4]}" target="_blank" rel="noopener">${h[4].includes('airbnb')?'Voir sur Airbnb':'Voir le site'}</a></div>`).join('')}</div><p class="muted">Prix et disponibilités à vérifier une fois les dates choisies.</p></section>
-  <div class="cta"><h2>${cl?'Ce tour est terminé':!can?'Pas dans la finale':mine?(multi?'Dans tes choix':'C’est ton choix'):'Envie de partir ici ?'}</h2><a class="btn go" href="#vote" ${can&&!mine?`data-pick="${d.id}"`:''}>${cl?'Voir le résultat':can&&!mine?(multi?'Ajouter à mes choix':'Choisir cette destination'):'Aller au vote'}</a></div></div>`;
+  <div class="som" role="group" aria-label="Aller à">${[...(bl?[['s-ver','Versions']]:[]),['s-dat','Dates'],...(d.id==='laponie'?[['s-aur','Aurores']]:[]),...(d.id==='antilles'?[['s-bat','Bateau']]:[]),['s-pro','Programme'],['s-act','Activités'],['s-bud','Budget'],['s-mai','Logement']].map(x=>`<button data-go="${x[0]}">${x[1]}</button>`).join('')}</div>
+  <section class="sec"><h2>Pourquoi cette durée</h2><p>${d.why}</p></section>
+  ${bl?`<section id="s-ver" class="sec"><h2>Trois façons de vivre Bali</h2><p>Choisis une version pour voir son programme et son budget. Dis aussi lesquelles te plaisent.</p><div class="sty">${ST.map(x=>{const g=P.filter(p=>mem[p[0]]?.[x.v]==='o'),j=mem[me]?.[x.v]==='o';return`<div class="st3 ${x.k===k?'on':''}"><span class="muted">${x.t}</span><h3>${x.n}</h3><span class="eur">${fr(...somme(d,s,0,x.k).t)}</span><p>${x.x}</p><ul><li>${x.p}</li><li>${x.m}</li></ul><small class="muted">${g.length?`Plaît à ${g.map(full).join(', ')}`:'Aucun avis pour le moment'}</small><div class="bt"><button data-st="${x.k}" aria-pressed="${x.k===k}">${x.k===k?'Version affichée':'Voir cette version'}</button><button class="lk" data-lk="${x.v}" aria-pressed="${j}">${j?'Ça me plaît ✓':'Ça me plaît'}</button></div></div>`}).join('')}</div>${err?`<p class="al" role="alert">${err}</p>`:''}</section>`:''}
+  <section id="s-dat" class="sec"><h2>Les dates possibles</h2><p>Touche une période : le budget et le programme s’adaptent.</p><div class="slots">${S.map(x=>`<button class="slot" data-s="${x.i}" aria-pressed="${x===s}"><b>${plage(x)}</b><span>${x.t}, ${jours(x)} jours</span><span class="eur">${fr(...somme(d,x).t)}</span><small>${x.x}</small></button>`).join('')}</div></section></div>
+  ${d.id==='laponie'?aurores(s):''}
+  <div class="wrap" style="--k:${d.k}">${d.id==='antilles'?bateau():''}
+  <section id="s-pro" class="sec"><h2>Le programme jour par jour</h2><p>Une proposition à ajuster ensemble, pour la période du ${plage(s)}${bl?`, version ${S3(k).n}`:''}.</p><ol class="prog">${pr.map((x,i)=>`<li class="${/50 ans/.test(x[0])?'f':''}"><time>${fd(day(s.a,i),{weekday:'short',day:'numeric',month:'short'})}</time><div><b>${x[0]}</b><span>${x[1]}</span></div></li>`).join('')}</ol></section>
+  <div class="cols"><section id="s-act" class="sec"><h2>Les activités et options</h2><p>Coche ce qui te tente : le budget se met à jour et ta sélection s’enregistre. La pastille indique combien de personnes ont choisi l’activité.</p><div>${acts(d,s,k).map(a=>`<label class="act"><input type="checkbox" data-a="${idc(a)}" ${on(d,k,a)?'checked':''}><span><b>${a[1]}${(n=>n?` <span class="pt">${n} personne${n>1?'s':''}</span>`:'')(coche(ma,voy(d,k),idc(a)).length)}</b><small>${a[6]}</small><small>${st(a[4])}${lien(a[5])}</small></span><span>${fr(a[2],a[3])}</span></label>`).join('')}</div>${ma[me]?.[voy(d,k)]?'<p role="status"><b>Ta sélection est enregistrée.</b></p>':'<p>Rien à changer ? Confirme pour que ta sélection compte.</p><div><button class="go" id="cok">Garder cette sélection</button></div>'}${err?`<p class="al" role="alert">${err}</p>`:''}</section>
+  <section id="s-bud" class="sec"><h2>Le budget en détail</h2><p>Par personne, pour la période du ${plage(s)}.</p><table class="bud"><tbody>${L.map(l=>`<tr><td><b>${l[0]}</b><small>${l[1]}</small><small>${st(l[4])}${lien(l[5])}</small></td><td>${fr(r10(l[2]),r10(l[3]))}</td></tr>`).join('')}<tr><td><b>Activités cochées</b><small>${A.length||'Aucune'} activité${A.length>1?'s':''}</small></td><td>${fr(...[2,3].map(i=>r10(A.reduce((n,a)=>n+a[i],0))))}</td></tr><tr class="tot"><td>Par personne</td><td>${fr(...t)}</td></tr><tr class="t2"><td>Pour les ${N}</td><td>${fr(t[0]*N,t[1]*N)}</td></tr></tbody></table><p class="muted">Les prix relevés datent de décembre 2026 au plus tard. Les vols et les maisons de ces dates ne sont pas encore en vente : ils restent des estimations.</p></section></div>
+  <section id="s-mai" class="sec"><h2>${d.id==='antilles'?'Où dormir à terre':bl&&k!=='mo'?'Où dormir':'Des maisons pour '+N}</h2>${d.id==='antilles'&&s.gua?'<p>Pour Noël, le séjour à terre se passe en Guadeloupe. Ces villas sont en Martinique : je chercherai l’équivalent si cette période l’emporte.</p>':''}${bl&&k!=='mo'?`<p>À ${N}, il faut 4 ou 5 chambres.${k==='na'?' Dans les petites adresses, on peut se répartir entre deux maisons voisines.':''}</p>`:''}<div class="homes">${H.map(h=>`<div class="home"><h3>${h[0]}</h3><b>${h[1]}</b><span>${h[2]}</span><a class="btn" href="${h[3]}" target="_blank" rel="noopener">${h[3].includes('airbnb')?'Voir sur Airbnb':'Voir le site'}</a></div>`).join('')}</div><p class="muted">Prix et disponibilités à vérifier une fois les dates choisies.</p></section>
+  <div class="cta"><h2>Ce voyage te plaît ?</h2><div class="duo"><a class="btn go" href="#vote">Voter</a><a class="btn" href="#dates">Indiquer mes dates</a></div></div></div>`;
 }
-const opts=s=>s.opts||D.map(d=>d.id), sent=s=>Array.isArray(s.votes[me])?s.votes[me]:[], picks=s=>(pick||sent(s)).filter(c=>opts(s).includes(c)),
-// destinations du tour suivant : même règle que dans la base
-next=(s,R)=>{const v=R.filter(r=>r[1].length),rg=r=>v.filter(x=>x[1].length>r[1].length).length+1,g=v.filter(r=>rg(r)<=(s.round<2?3:1)),mx=Math.max(...g.map(rg)),u=g.filter(r=>rg(r)<mx);return s.round<2&&g.length>4&&u.length>1?u:g}, closed=s=>P.every(p=>s.votes[p[0]]);
+// Vote final : v1 Laponie, v2 Antilles, v3 Bali, deux choix au plus
+const VO=d=>'v'+(D.indexOf(d)+1), pour=(M,d)=>P.filter(p=>M[p[0]]?.[VO(d)]==='o'), choix=(M,p)=>D.filter(d=>M[p]?.[VO(d)]==='o');
+const barres=M=>D.map(d=>[d,pour(M,d)]).sort((x,y)=>y[1].length-x[1].length).map(([d,g])=>`<div class="res" style="max-width:760px"><b>${d.n}</b><b>${g.length} voix</b><div class="rng"><i style="width:${g.length/N*100}%;--k:${d.k}"></i></div><small class="muted" style="grid-column:1/-1">${g.map(full).join(', ')||'Aucune voix pour le moment'}</small></div>`).join('');
 function vote(){
-  if(!ready){V.innerHTML='<div class="wrap intro"><h1>À toi de choisir</h1><p role="status">Chargement des votes… La première ouverture peut prendre une minute.</p></div>';return}
-  const s=store.load(),n=P.filter(p=>s.votes[p[0]]).length,O=opts(s).map(by),multi=s.round<2;
-  if(closed(s)){
-    const R=O.map(d=>[d,P.filter(p=>s.votes[p[0]].includes(d.id))]).sort((a,b)=>b[1].length-a[1].length),top=next(s,R),w=R[0][0],win=top.length<2;
-    if(win)document.documentElement.style.setProperty('--c',w.c);
-    V.innerHTML=(win?`<div class="hero">${art(w.art)}</div><div class="name"><div class="wrap"><h1>On part : ${w.n} !</h1><p>${w.q}, ${eur(w.tot[0])} à ${eur(w.tot[1])} par personne</p></div></div>`:`<div class="wrap intro"><h1>${multi?'Place à la finale !':'Égalité !'}</h1><p>${multi?'Les destinations qui vous ont le plus plu :':'Même nombre de voix pour :'} <b>${top.map(r=>r[0].n).join(', ')}</b>. ${multi?'En finale, chacun ne choisit plus qu’une seule destination.':'Il faut un nouveau tour pour les départager.'}</p>${err?`<p role="alert" style="font-weight:600">${err}</p>`:''}<div><button class="go" data-tour="${top.map(r=>r[0].id).join()}">${multi?'Lancer la finale':'Lancer le nouveau tour'}</button></div></div>`)
-    +`<div class="wrap"><section class="sec"><h2>${multi?'Les résultats du premier tour':'Tout le monde a voté, le vote est fermé'}</h2><div>${R.map(([d,v])=>`<div class="res"><b>${d.n}</b><div><div class="rng"><i style="--k:${d.k};left:0;width:${v.length/P.length*100}%"></i></div><small class="muted">${v.map(full).join(', ')||'Aucune voix'}</small></div><b>${v.length} voix</b></div>`).join('')}</div></section></div>`;return}
-  const cur=picks(s),old=sent(s),same=!!old.length&&cur.length===old.length&&cur.every(c=>old.includes(c)),ailleurs=s.votes[me]===true;
-  V.innerHTML=`<div class="wrap"><div class="intro"><h1>${multi?'Choisis tout ce qui te plaît':s.round>2?'Il faut départager':'La finale'}</h1><p>${multi?`Premier tour : coche autant de destinations que tu veux. Quand les ${P.length} ont voté, les plus choisies vont en finale.`:`Cette fois, une seule destination par personne. Le vote se ferme quand les ${P.length} ont voté.`} Tu peux modifier ton vote tant que le tour est ouvert.</p>
-  <h3 style="margin-top:12px">${n} sur ${P.length} ont voté</h3>${err?`<p role="alert" style="color:light-dark(#b3260c,#ff9a83);font-weight:600">${err}</p>`:''}<div class="ppl">${P.map(p=>`<span class="${s.votes[p[0]]?'ok':''}">${full(p)}${s.votes[p[0]]?' a voté':''}</span>`).join('')}</div>${ailleurs?'<p><b>Tu as déjà voté depuis un autre appareil.</b> Si tu votes ici, ce nouveau vote remplacera l’ancien.</p>':''}</div>
-  <div class="bal">${O.map(d=>`<button class="card" data-c="${d.id}" aria-pressed="${cur.includes(d.id)}">${art(d.art)}<div><h3>${cur.includes(d.id)?'✓ ':''}${d.n}</h3><span>${eur(d.tot[0])} à ${eur(d.tot[1])}</span><small>${d.s.map(x=>x==='ete'?'Été 2028':'Hiver 2027-2028').join(' ou ')}</small>${badge(s,d.id)}</div></button>`).join('')}</div>
-  <div class="bar" style="margin-top:20px"><span>${cur.length?(same?'Ton vote est enregistré : ':multi?'Tes choix : ':'Ton choix : ')+`<b>${cur.map(c=>by(c).n).join(', ')}</b>`:multi?'Coche une ou plusieurs destinations ci-dessus':'Choisis une destination ci-dessus'}</span><button class="go" id="ok" ${!cur.length||same?'disabled':''}>${old.length||ailleurs?'Modifier mon vote':multi&&cur.length>1?`Valider mes ${cur.length} choix`:'Valider mon vote'}</button></div></div>`;
+  if(!ready){V.innerHTML='<div class="wrap intro"><h1>Le vote</h1><p role="status">Chargement… La première ouverture peut prendre une minute.</p></div>';return}
+  const m=choix(mem,me),n=P.filter(p=>choix(mem,p[0]).length).length;
+  V.innerHTML=`<div class="wrap"><div class="intro"><h1>Quel voyage choisis-tu ?</h1><p>Tu peux voter pour un ou deux voyages. Ton vote s’enregistre tout de suite et tu peux le changer.</p><p role="status"><b>${m.length?`Ton vote : ${m.map(d=>d.n).join(' et ')}.`:'Tu n’as pas encore voté.'}</b> ${n} personne${n>1?'s':''} sur ${N} ${n>1?'ont':'a'} voté.</p>${err?`<p class="al" role="alert">${err}</p>`:''}</div>
+  <div class="trio">${D.map(d=>{const on=m.includes(d),plein=!on&&m.length>1;return`<div class="tr" style="--cc:${d.c}"><div class="pic">${art(d.art)}</div><div><h2>${d.n}</h2><div>${d.dur}<br>${fr(...fourch(d))} par personne</div><button class="vt ${on?'on':''}" data-vt="${VO(d)}" aria-pressed="${on}" ${plein?'disabled':''}>${on?'✓ Dans ton vote':plein?'Déjà deux choix':'Voter pour ce voyage'}</button></div></div>`}).join('')}</div>
+  ${m.length>1?'<p class="muted" style="margin-top:14px">Pour changer, touche d’abord un de tes deux choix pour l’enlever.</p>':''}
+  <section class="sec"><h2>Les votes</h2><div>${barres(mem)}</div></section>
+  <div class="cta"><h2>Et tes dates ?</h2><a class="btn go" href="#dates">Indiquer mes dates</a></div></div>`}
+const gens=(s,v)=>P.filter(p=>mem[p[0]]?.[s.i]===v);
+function dates(){
+  if(!ready){V.innerHTML='<div class="wrap intro"><h1>Tes dates</h1><p role="status">Chargement… La première ouverture peut prendre une minute.</p></div>';return}
+  const all=D.flatMap(slots).map(s=>s.i),rep=p=>all.filter(i=>mem[p]?.[i]).length,fait=P.filter(p=>rep(p[0])===all.length).length,moi=rep(me);
+  V.innerHTML=`<div class="wrap"><div class="intro"><h1>Quand <span style="white-space:nowrap">peux-tu</span> partir ?</h1><p>Réponds pour chaque période, même si un voyage te tente moins. Tes réponses s’enregistrent tout de suite et tu peux les changer.</p><p><b>Tu as répondu à ${moi} période${moi>1?'s':''} sur ${all.length}.</b> ${fait} personne${fait>1?'s':''} sur ${N} ${fait>1?'ont':'a'} terminé.</p>${err?`<p role="alert" class="al">${err}</p>`:''}
+  <div class="ppl">${P.map(p=>{const n=rep(p[0]);return`<span class="${n===all.length?'ok':''}">${full(p)}${n===all.length?' a terminé':n?` : ${n} sur ${all.length}`:''}</span>`}).join('')}</div></div>
+  ${D.map(d=>{const S=slots(d),q=s=>gens(s,'o').length*10-gens(s,'n').length*100,vu=S.filter(s=>gens(s,'o').length),mx=Math.max(...vu.map(q));
+   return`<section class="grp" style="--k:${d.k}"><div class="hd"><div class="pic">${art(d.art)}</div><div><h2>${d.n}</h2><span class="muted">${d.dur}</span></div></div>${S.map(s=>{const m=mem[me]?.[s.i],T=[['o','Oui'],['p','Peut-être'],['n','Non']],top=vu.includes(s)&&q(s)===mx;return`<div class="dt"><div class="inf"><b>${plage(s)}</b>${top?'<span class="best" style="display:inline-block;color:#1d0a05;font-size:14px">En tête</span>':''}<span>${s.t}, environ ${fr(...somme(d,s,1,'mo').t.map(r50))} par personne${d.id==='bali'?' en version Villas':''}</span></div><div class="ans" role="group" aria-label="Du ${plage(s)}">${T.map(x=>`<button data-d="${s.i}" data-v="${x[0]}" aria-pressed="${m===x[0]}">${x[1]}</button>`).join('')}</div>${P.some(p=>mem[p[0]]?.[s.i])?`<div class="tl">${T.map(x=>[x,gens(s,x[0])]).filter(x=>x[1].length).map(([x,g])=>`<span><b>${g.length} ${x[1].toLowerCase()}</b> : ${g.map(full).join(', ')}</span>`).join('')}</div>`:''}</div>`}).join('')}</section>`}).join('')}
+  <p class="muted" style="margin-top:28px">« En tête » : la période qui a le moins de « non », puis le plus de « oui ». Vacances de la zone ${ZONE} : Noël du 18 décembre 2027 au 3 janvier 2028, hiver du ${Z[ZONE]} 2028, été à partir du 4 juillet 2028.</p></div>`;
 }
+function budget(){
+  const fait=rb.includes(me),n=QUI.filter(p=>rb.includes(p)).length,pa=PAR.includes(me);
+  V.innerHTML=`<div class="wrap"><div class="intro"><h1>${fait&&!ui.re?'Merci, c’est noté':'Ton budget'}</h1></div><div class="q">
+  ${!QUI.includes(me)?`<p>Tu n’as rien à remplir ici.</p><div><a class="btn go" href="#voyages">Voir les voyages</a></div>`:fait&&!ui.re?`<p>${n} personne${n>1?'s':''} sur ${QUI.length} ${n>1?'ont':'a'} répondu. Tu peux changer ta réponse quand tu veux.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn go" href="#voyages">Voir les voyages</a><button id="re" style="border-color:var(--line)">Changer ma réponse</button></div>`:
+  `<div class="priv"><h3>Anonyme pour la famille</h3><p>Seul Dorian verra ta réponse.</p></div>
+  <label>${pa?'Budget idéal par personne':'Combien aimerais-tu mettre pour ce voyage ?<small>Le montant qui te met à l’aise, tout compris.</small>'}<span class="amt"><input id="qa" type="text" inputmode="numeric" autocomplete="off" maxlength="6"> €</span></label>
+  <label>${pa?'Budget max par personne':'Combien pourrais-tu mettre au maximum ?<small>Mets 0 aux deux questions si tu ne peux pas participer.</small>'}<span class="amt"><input id="qb" type="text" inputmode="numeric" autocomplete="off" maxlength="6"> €</span></label>
+  <p class="al" id="qe" role="alert" hidden></p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="go" id="qok">Envoyer ma réponse</button><a class="btn" style="border-color:var(--line)" href="#voyages">Plus tard</a></div>
+  <p class="muted">Pour te repérer, le prix par personne : ${D.map(d=>`${d.s}, ${fr(...fourch(d))}`).join(' ; ')}.${pa?'':' Ces montants serviront à répartir le prix du voyage dans la famille.'}</p>`}</div></div>`}
+// Vue d'ensemble pour trancher : avancement, dates et versions de Bali
+const exemple=()=>{const M={},T={patrick:'opnoooopnnpoo',maman:'oopooooppoono',suzanne:'onooopoooonoo',dorian:'oooooopoooopo',val:'pnooonooopnoo',eva:'oonoopnooooop',leo:'noooooooponon'};D.flatMap(slots).forEach((s,i)=>{for(const p in T)(M[p]??={})[s.i]=T[p][i%13]});for(const p in T)M[p].v1='o';for(const p of['suzanne','leo','maman','dorian'])M[p].v2='o';for(const p of['val','patrick'])M[p].v3='o';delete M.patrick.v1;M.leo.s2=M.suzanne.s1=M.val.s3=M.dorian.s2=M.maman.s2=M.maman.s1=M.patrick.s1='o';return M};
+function bilan(){
+  if(!ready)return'<p role="status">Chargement des dates…</p>';
+  const M=DB.url?mem:exemple(),G=(i,v)=>P.filter(p=>M[p[0]]?.[i]===v),all=D.flatMap(slots),q=s=>G(s.i,'o').length*10-G(s.i,'n').length*100,nm=g=>g.map(full).join(', '),manque=P.filter(p=>all.some(s=>!M[p[0]]?.[s.i]));
+  const nv=P.filter(p=>!choix(M,p[0]).length);
+  return`<section><h2>Le vote</h2><p style="margin:8px 0">${nv.length?`<b>Pas encore voté :</b> ${nm(nv)}.`:'<b>Tout le monde a voté.</b>'}</p>${barres(M)}</section><section><h2>Les dates</h2><p style="margin-top:8px">${manque.length?`<b>Pas encore terminé :</b> ${nm(manque)}.`:'<b>Tout le monde a répondu.</b>'}</p>${D.map(d=>{const S=slots(d).sort((x,y)=>q(y)-q(x)||(x.a<y.a?-1:1)),mx=q(S[0]);return`<h3 style="margin-top:22px">${d.n}</h3><table class="bud" style="max-width:760px;margin-top:8px"><tbody>${S.map(s=>{const o=G(s.i,'o'),p=G(s.i,'p'),n=G(s.i,'n');return`<tr><td><b>${plage(s)}</b>${o.length&&q(s)===mx?' <span class="best">En tête</span>':''}${p.length?`<small>Peut-être : ${nm(p)}</small>`:''}${n.length?`<small>Non : ${nm(n)}</small>`:''}</td><td>${o.length} oui</td></tr>`}).join('')}</tbody></table>`}).join('')}</section>
+  <section><h2>Les versions de Bali</h2><table class="bud" style="max-width:760px;margin-top:8px"><tbody>${ST.map(x=>[x,G(x.v,'o')]).sort((x,y)=>y[1].length-x[1].length).map(([x,g])=>`<tr><td><b>${x.n}</b><small>${nm(g)||'Personne pour le moment'}</small></td><td>${g.length} avis</td></tr>`).join('')}</tbody></table></section>`}
+const exActs=()=>({suzanne:{laponie:['hu','au','re'],antilles:['ba','da','to','es'],'bali-lu':['np','ke','ma']},leo:{laponie:['hu','mo','au','ko'],antilles:['da','es','bo'],'bali-mo':['ba','ra','su','np']},val:{laponie:['hu','mo'],'bali-na':['gu','mu','ba','sn']},maman:{laponie:['hu','au','re'],antilles:['ba','da','to'],'bali-mo':['te','ke','ma']},dorian:{laponie:['hu','mo','au'],antilles:['ba','da','fb'],'bali-mo':['ba','np','te']}});
+const activites=()=>{const M=DB.url?ma:exActs();return`<section><h2>Les activités et options</h2><p style="margin-top:8px">Qui a coché quoi, de la plus demandée à la moins demandée.</p>${D.flatMap(d=>(d.id==='bali'?ST:[{k:'mo'}]).map(y=>{const v=voy(d,y.k),R=P.filter(p=>M[p[0]]?.[v]),l=(d.id==='bali'?acts(d,cur(d),y.k):d.acts.filter(a=>idc(a)===a[0])).map(a=>[a,coche(M,v,a[0])]).sort((a,b)=>b[1].length-a[1].length);
+  return`<h3 style="margin-top:22px">${d.n}${y.n?', '+y.n:''}</h3>${R.length?`<table class="bud" style="max-width:760px;margin-top:8px"><tbody>${l.map(([a,g])=>`<tr><td><b>${a[1]}</b><small>${g.map(full).join(', ')||'Personne'}</small></td><td><span class="pt ${g.length?'':'z'}">${g.length}</span></td></tr>`).join('')}</tbody></table><p class="muted">Ont fait leur sélection : ${R.map(full).join(', ')}.</p>`:'<p class="muted">Aucune sélection pour le moment.</p>'}`})).join('')}</section>`};
+function pagePart(){
+  const x=prive;if(!x||x.err){V.innerHTML=`<div class="wrap intro"><h1>Page privée</h1><p role="status">${x?.err||'Chargement…'}</p></div>`;return}
+  const ens=D.flatMap(d=>(d.id==='bali'?ST:[{k:'mo'}]).map(y=>[d,y])),val=ui.ch||`laponie|mo|${slots(D[0])[0].i}`,[di,k,si]=val.split('|'),d=by(di),s=slots(d).find(z=>z.i===si),t=somme(d,s,1,k).t;
+  const ok=PAY.filter(q=>x[q]),nom=q=>P.find(y=>y[0]===q)[1],cas=(j,titre)=>{const c=t.map(p=>ok.reduce((n,q)=>n+Math.min(x[q][j],p),0)),r=t.map((p,i)=>p*N-c[i]);return`<div><h3>${titre}</h3><span>${ok.length} réponse${ok.length>1?'s':''}, en tout <b>${fr(...c)}</b></span><span>Reste pour Patrick et Maman</span><span class="eur">${fr(...r)}</span><span class="muted">Soit ${fr(...r.map(v=>r10(v/2)))} chacun</span></div>`};
+  V.innerHTML=`<div class="wrap"><div class="intro"><h1>Le bilan</h1>${DB.url?'':'<p class="al">Exemple avec des réponses inventées, pour te montrer la page.</p>'}</div><div class="bil">${bilan()}${activites()}</div><h2 style="margin:44px 0 12px">La part des parents</h2>${ok.length<PAY.length?`<p style="margin-bottom:22px"><b>Réponses reçues : ${ok.length} sur ${PAY.length}.</b> Il manque ${PAY.filter(q=>!x[q]).map(nom).join(', ')}. Pour l’instant, ce qui manque est compté dans le reste à payer.</p>`:''}
+  <div class="q" style="max-width:none"><label style="max-width:640px">Voyage et période<select id="ch">${ens.map(([e,y])=>`<optgroup label="${e.n}${y.n?', '+y.n:''}">${slots(e).map(z=>{const v=[e.id,y.k,z.i].join('|');return`<option value="${v}" ${v===val?'selected':''}>${e.s}${y.n?' '+y.n:''} : ${plage(z)}</option>`}).join('')}</optgroup>`).join('')}</select></label>
+  <p>Prix pour les ${N} : <b>${fr(...t.map(p=>p*N))}</b>, soit ${fr(...t)} par personne.</p><div class="cas">${cas(0,'Avec le budget souhaité')}${cas(1,'Avec le budget maximum')}</div>
+  ${PAR.some(q=>x[q])?`<section><h3 style="margin-bottom:8px">Est-ce que ça rentre dans leur budget ?</h3><p>Ce voyage coûte ${fr(...t)} par personne.</p><table class="bud" style="max-width:640px;margin-top:8px"><tbody>${PAR.map(q=>`<tr><td><b>${nom(q)}</b>${x[q]?`<small>Idéal ${eur(x[q][0])}, max ${eur(x[q][1])} par personne</small>`:''}</td><td style="white-space:normal">${!x[q]?'<small>pas encore répondu</small>':t[1]<=x[q][0]?'Dans son idéal':t[1]<=x[q][1]?'Sous son max':t[0]>x[q][1]?'Au-dessus de son max':'Selon le prix final'}</td></tr>`).join('')}</tbody></table></section>`:''}
+  <p class="muted">Le reste comprend la place de Patrick, de Maman et des deux mineurs. Personne ne paie plus que le prix de sa propre place, même si son budget est plus grand.</p>
+  <section><h2 style="margin-bottom:8px">Le budget de chacun</h2><table class="bud" style="max-width:640px"><tbody>${PAY.map(q=>`<tr><td><b>${nom(q)}</b></td><td>${x[q]?`${eur(x[q][0])}<small>au maximum ${eur(x[q][1])}</small>`:'<small>pas encore répondu</small>'}</td></tr>`).join('')}</tbody></table><p class="muted">Ne partage pas le lien de cette page : il donne accès aux montants.</p></section></div></div>`}
+const page=()=>{const h=location.hash.slice(1);return h.startsWith('part')?'part':by(h)||['dates','budget','vote'].includes(h)?h:'voyages'};
 function render(keep){
-  $('login').hidden=!!me;$('app').hidden=!me;
-  if(!me){document.documentElement.style.setProperty('--c','#0b4653');return}
-  const h=location.hash.slice(1),d=by(h),v=d?h:h==='vote'?'vote':'comparer';
-  document.documentElement.style.setProperty('--c',d?d.c:'#0b4653');
-  $('hello').textContent='Salut '+P.find(p=>p[0]===me)[1]+' !';
-  $('tabs').innerHTML=[['comparer','Comparer'],...D.map(d=>[d.id,d.tab||d.n]),['vote','Le vote']].map(t=>`<a href="#${t[0]}" ${t[0]===v?'aria-current="page"':''}>${t[1]}</a>`).join('');
-  d?dest(d):v==='vote'?vote():compare();
-  const a=$('tabs').querySelector('[aria-current]');$('tabs').scrollLeft=a.offsetLeft-60;
-  if(!keep)scrollTo(0,0);
+  const v=page()==='part'||me?page():'',d=by(v);$('login').hidden=!!v;$('app').hidden=!v;
+  document.documentElement.style.setProperty('--c',d?d.c:'#0b4653');document.querySelector('meta[name=theme-color]').content=d?d.c:'#0b4653';if(!v)return;
+  $('hello').textContent=me?'Salut '+P.find(p=>p[0]===me)[1]+' !':'';
+  $('tabs').innerHTML=[['voyages','Voyages'],...D.map(d=>[d.id,d.s]),['vote','Vote'],['dates','Dates']].map(t=>`<a href="#${t[0]}" ${t[0]===v?'aria-current="page"':''}>${t[1]}</a>`).join('');
+  d?voyage(d):v==='dates'?dates():v==='vote'?vote():v==='budget'?budget():v==='part'?pagePart():accueil();
+  const a=$('tabs').querySelector('[aria-current]');if(a)$('tabs').scrollLeft=a.offsetLeft-60;if(!keep)scrollTo(0,0);
 }
+// Redessine sans bouger la page, puis rend le focus au même bouton
+const garde=(sel)=>{const e=V.querySelector(sel),y=e?.getBoundingClientRect().top;render(1);const n=V.querySelector(sel);if(n){if(y!=null)scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true})}};
+const envoi=async b=>{const lu=i=>{const v=$(i).value.replace(/[\s\u202f€]/g,'');return/^\d{1,5}$/.test(v)?+v:NaN},a=lu('qa'),m=lu('qb'),dit=x=>{$('qe').textContent=x;$('qe').hidden=!x};
+  if(isNaN(a)||isNaN(m))return dit('Écris un montant en euros dans les deux cases, par exemple 1200.');if(m<a)return dit('Le maximum doit être au moins égal au premier montant.');
+  b.disabled=true;dit('');try{await part.envoyer(a,m);ui.re=0;render()}catch(e){b.disabled=false;dit(e.message==='deja'?'Tu as déjà répondu depuis un autre appareil. Change ta réponse depuis celui-là.':'Ta réponse n’est pas partie. Vérifie ta connexion et réessaie.')}};
+const ouvrir=async()=>{if(page()!=='part')return;const c=location.hash.slice(6);prive=null;try{[prive]=await Promise.all([part.lire(c),store.sync()])}catch(e){prive={err:e.message==='acces'?'Ce lien n’est pas valable.':'La page n’a pas pu se charger. Recharge-la dans une minute.'}}if(page()==='part')render()};
+// Rafraîchit la page en gardant la case ou le bouton en cours d'utilisation
+const frais=()=>{if(!me&&page()!=='part')return;const e=document.activeElement,x=V.contains(e)?e.dataset:{},q=e?.id==='ch'?'#ch':x.a?`[data-a="${x.a}"]`:x.d?`[data-d="${x.d}"][data-v="${x.v}"]`:x.vt?`[data-vt="${x.vt}"]`:x.s?`[data-s="${x.s}"]`:'';q?garde(q):render(1)};
 $('strips').innerHTML=D.map(d=>art(d.art)).join('');
 $('who').innerHTML=P.map(p=>`<button data-me="${p[0]}">${p[1]}${p[2]?`<small>${p[2]}</small>`:''}</button>`).join('');
-document.addEventListener('click',e=>{
-  const t=e.target.closest('button,a');if(!t)return;const x=t.dataset;
-  if(x.me){setMe(x.me);if(location.hash&&location.hash!=='#vote')location.hash='comparer';render()}
-  else if(t.id==='switch'){setMe(null);render();scrollTo(0,0)}
-  else if(t.id==='reset'){store.save({votes:{},round:1,opts:null});pick=null;render(1)}
-  else if('f' in x){filt=x.f;compare()}
-  else if(x.pick){const s=store.load();pick=s.round<2?[...picks(s),x.pick]:[x.pick]}
-  else if(x.c){const s=store.load(),c=picks(s);pick=s.round<2?(c.includes(x.c)?c.filter(y=>y!==x.c):[...c,x.c]):[x.c];vote();V.querySelector(`[data-c="${x.c}"]`).focus({preventScroll:true})}
-  else if(t.id==='ok'){const c=picks(store.load());t.disabled=true;t.textContent='Enregistrement…';Promise.resolve(store.cast(me,c)).then(()=>{if(!err)pick=null;render(1);if(closed(store.load()))scrollTo(0,0)})}
-  else if(x.tour){t.disabled=true;Promise.resolve(store.tour(x.tour.split(','))).then(()=>render())}
-});
-$('test').hidden=!!DB.url;if(DB.url){setInterval(()=>document.hidden||store.sync(),15000);addEventListener('visibilitychange',()=>document.hidden||store.sync())}
-addEventListener('hashchange',()=>render());addEventListener('storage',()=>render(1));
-render();store.sync();
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const x=t.dataset;
+  if(x.me){setMe(x.me);if(doit()&&page()!=='budget')location.hash='budget';render()}else if(t.id==='switch'){setMe(null);if(page()==='part'||page()==='budget')history.replaceState(null,'','#voyages');render();scrollTo(0,0)}
+  else if(t.id==='cok'){const d=by(page()),p=cocher(d,sty(d),'');frais();if(DB.url)p.then(frais)}
+  else if(x.go)$(x.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
+  else if(t.id==='re'){ui.re=1;render()}else if(t.id==='qok')envoi(t)
+  else if(x.st){ui.st=x.st;garde(`[data-st="${x.st}"]`)}else if(x.lk){const q=`[data-lk="${x.lk}"]`,p=store.set(x.lk,mem[me]?.[x.lk]?'':'o');garde(q);if(DB.url)p.then(()=>page()==='bali'&&garde(q))}
+  else if(x.s){ui.slot[page()]=x.s;garde(`[data-s="${x.s}"]`)}else if(x.n){ui.n=+x.n;garde(`[data-n="${x.n}"]`)}
+  else if(x.vt){const q=`[data-vt="${x.vt}"]`,on=mem[me]?.[x.vt];if(!on&&choix(mem,me).length>1)return;const p=store.set(x.vt,on?'':'o');garde(q);if(DB.url)p.then(()=>page()==='vote'&&garde(q))}
+  else if(x.d){const q=`[data-d="${x.d}"][data-v="${x.v}"]`,p=store.set(x.d,mem[me]?.[x.d]===x.v?'':x.v);garde(q);if(DB.url)p.then(()=>page()==='dates'&&garde(q))}});
+document.addEventListener('change',e=>{if(e.target.id==='ch'){ui.ch=e.target.value;garde('#ch');return}const a=e.target.dataset?.a;if(a){const d=by(page()),p=cocher(d,sty(d),a);garde(`[data-a="${a}"]`);if(DB.url)p.then(frais)}});
+$('test').hidden=!!DB.url;store.load();if(DB.url){setInterval(()=>document.hidden||store.sync(),15000);addEventListener('visibilitychange',()=>document.hidden||store.sync())}
+addEventListener('hashchange',()=>{ui.re=0;render();ouvrir()});addEventListener('storage',e=>{if(e.key===KEY){store.load();render(1)}});
+render();ouvrir();store.sync();part.statut().then(()=>{if(me&&['voyages','budget'].includes(page())&&!V.contains(document.activeElement))render(1)});
 }</script>
 </body></html>
